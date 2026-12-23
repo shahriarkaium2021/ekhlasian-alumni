@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekhlasian SSC '22 Alumni</title>
+<meta name="description" content="Reconnecting the SSC '22 batch of Ekhlasian friends.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  // EDIT: theme colours
+  tailwind.config = { theme: { extend: {
+    colors: { ink: '#1E3A5F', accent: '#2563EB', paper: '#F8FBFF' },
+    fontFamily: { sans: ['Inter', '"Hind Siliguri"', 'sans-serif'] }
+  }}}
+</script>
+<style>
+  section[id] { scroll-margin-top: 4rem; }
+  :focus-visible { outline: 3px solid #2563EB; outline-offset: 3px; }
+  .btn { display:inline-block; border-radius:.5rem; padding:.8rem 1.4rem; font-weight:600; transition:transform .2s, background-color .2s; }
+  .btn:hover { transform:translateY(-2px); }
+  .accent { background:#2563EB; color:#fff; }
+  .accent:hover { background:#1D4ED8; }
+  .h2 { font-size:clamp(1.8rem,4vw,2.5rem); font-weight:800; letter-spacing:-.02em; line-height:1.15; }
+  .wrap { max-width:72rem; margin:auto; padding-left:1.25rem; padding-right:1.25rem; }
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s, transform .6s; }
+  .reveal.show { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto !important; }
+    * { transition:none !important; }
+  }
+</style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+
+<!-- ========== NAVBAR ========== -->
+<header class="sticky top-0 z-50 bg-white/95 text-ink border-b border-blue-100">
+  <nav class="wrap h-16 flex items-center justify-between gap-4">
+    <a href="#home" class="font-extrabold leading-tight">Ekhlasian <span class="text-accent">SSC '22</span><span class="hidden sm:inline"> Alumni</span></a>
+    <ul class="hidden md:flex gap-7 text-sm text-slate-600">
+      <li><a class="hover:text-accent" href="#home">Home</a></li>
+      <li><a class="hover:text-accent" href="#about">About</a></li>
+      <li><a class="hover:text-accent" href="#memories">Memories</a></li>
+      <li><a class="hover:text-accent" href="#events">Events</a></li>
+      <li><a class="hover:text-accent" href="#contact">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-2">
+      <a class="btn accent text-sm !py-2 !px-3" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">Join Now</a>
+      <button id="menuBtn" class="md:hidden p-2 text-2xl leading-none" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </nav>
+  <div id="menu" class="hidden md:hidden border-t border-blue-100 px-5 pb-4">
+    <a class="block py-3" href="#home">Home</a>
+    <a class="block py-3" href="#about">About</a>
+    <a class="block py-3" href="#memories">Memories</a>
+    <a class="block py-3" href="#events">Events</a>
+    <a class="block py-3" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+<!-- ========== HERO ========== -->
+<!-- EDIT: replace the background image URL with your own school or batch photo -->
+<section id="home" class="relative bg-[#EFF6FF] text-ink bg-cover bg-center"
+  style="background-image:linear-gradient(100deg,rgba(239,246,255,.97) 45%,rgba(239,246,255,.78)),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=70')">
+  <div class="wrap py-24 md:py-36 grid md:grid-cols-[1fr_auto] items-center gap-10">
+    <div class="max-w-2xl">
+      <p lang="bn" class="text-accent text-xl font-semibold mb-4">স্মৃতির টানে, বন্ধুত্বের বন্ধনে</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.08]">Reconnecting Old Friends, Reliving Golden Memories</h1>
+      <p class="mt-6 text-lg text-slate-700">The same benches, the same tiffin breaks, the same exam-night panic. Wherever life has taken you since SSC 2022, your batch is still here.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn accent" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">Register Your Info</a>
+        <a class="btn border border-blue-300 bg-white/70 hover:bg-white" href="#memories">Explore Memories</a>
+      </div>
+    </div>
+    <div aria-hidden="true" class="hidden md:block text-blue-400 font-extrabold leading-none text-[13rem] tracking-tighter">’22</div>
+  </div>
+</section>
+
+<!-- ========== QUICK STATS (EDIT numbers and labels) ========== -->
+<section aria-label="Batch highlights" class="bg-blue-100">
+  <dl class="wrap py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div><dt class="text-3xl font-extrabold">SSC '22</dt><dd class="font-medium">Our batch</dd></div>
+    <div><dt class="text-3xl font-extrabold">100+</dt><dd class="font-medium">Friends</dd></div>
+    <div><dt class="text-3xl font-extrabold">3</dt><dd class="font-medium">Events planned</dd></div>
+    <div><dt class="text-3xl font-extrabold">∞</dt><dd class="font-medium">Lifelong bond</dd></div>
+  </dl>
+</section>
+
+<!-- ========== ABOUT (EDIT story text) ========== -->
+<section id="about" class="wrap py-20 grid md:grid-cols-2 gap-10 reveal">
+  <div>
+    <h2 class="h2">School ended. Our story didn’t.</h2>
+    <p class="mt-5 text-slate-600 leading-relaxed">After SSC, we scattered into different colleges, universities, jobs and cities. This community keeps us one message away from each other.</p>
+  </div>
+  <ul class="divide-y divide-slate-200 border-y border-slate-200">
+    <li class="py-5"><h3 class="font-semibold text-lg">Stay connected</h3><p class="text-slate-600">Find old classmates and know what they are doing now.</p></li>
+    <li class="py-5"><h3 class="font-semibold text-lg">Support each other</h3><p class="text-slate-600">Share study advice, job leads, blood donation requests and help in hard times.</p></li>
+    <li class="py-5"><h3 class="font-semibold text-lg">Meet again</h3><p class="text-slate-600">Organize reunions, Iftar mahfils and Eid adda together.</p></li>
+  </ul>
+</section>
+
+<!-- ========== DIRECTORY PREVIEW ========== -->
+<section id="directory" class="bg-[#EAF3FF] py-20">
+  <div class="wrap reveal">
+    <div class="max-w-2xl">
+      <h2 class="h2">Put your name back on the roll call</h2>
+      <p class="mt-4 text-slate-600">Submit your info so friends can find you, event invites reach you, and batchmates know who to ask for help. It only takes a few minutes.</p>
+      <a class="btn accent mt-6" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">Submit Your Info</a>
+    </div>
+    <p class="mt-12 mb-4 text-sm text-slate-600">Sample profiles showing how the directory will look</p>
+    <!-- EDIT: copy an <article> to add a friend -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <article class="rounded-xl bg-white text-ink shadow-sm p-5 border-t-4 border-accent hover:-translate-y-1 transition"><div class="w-14 h-14 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">RA</div><h3 class="mt-4 font-semibold">Rahim Ahmed</h3><p class="text-sm text-slate-600">BSc in CSE<br>Sample University</p></article>
+      <article class="rounded-xl bg-white text-ink shadow-sm p-5 border-t-4 border-accent hover:-translate-y-1 transition"><div class="w-14 h-14 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">NK</div><h3 class="mt-4 font-semibold">Nusrat Karim</h3><p class="text-sm text-slate-600">MBBS student<br>Sample Medical College</p></article>
+      <article class="rounded-xl bg-white text-ink shadow-sm p-5 border-t-4 border-accent hover:-translate-y-1 transition"><div class="w-14 h-14 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">TH</div><h3 class="mt-4 font-semibold">Tanvir Hasan</h3><p class="text-sm text-slate-600">BBA student<br>Sample College</p></article>
+      <article class="rounded-xl bg-white text-ink shadow-sm p-5 border-t-4 border-accent hover:-translate-y-1 transition"><div class="w-14 h-14 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">SI</div><h3 class="mt-4 font-semibold">Sadia Islam</h3><p class="text-sm text-slate-600">Graphic designer<br>Freelance</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<!-- EDIT: change each img src and caption. You can use local files, e.g. src="photos/1.jpg" -->
+<section id="memories" class="wrap py-20 reveal">
+  <h2 class="h2">Memories we keep</h2>
+  <p class="mt-3 mb-8 text-slate-600">Placeholder photos for now. Send us yours.</p>
+  <div id="gallery" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+</section>
+
+<!-- ========== EVENTS (EDIT dates, venues, details) ========== -->
+<section id="events" class="wrap py-20 border-t border-slate-200 reveal">
+  <h2 class="h2">Upcoming reunions</h2>
+  <p class="mt-3 mb-8 text-slate-600">Dates and venues are tentative until announced in the group.</p>
+  <div class="grid md:grid-cols-3 gap-5">
+    <article class="flex flex-col rounded-xl bg-white border border-slate-200 p-6 hover:border-accent hover:shadow-lg transition">
+      <time datetime="2027-01-22" class="text-2xl font-extrabold">22 Jan 2027</time>
+      <h3 class="mt-3 font-semibold text-lg">Winter pitha meetup</h3>
+      <p class="mt-1 mb-5 text-slate-600">Venue: School field (TBA)</p>
+      <a class="btn accent mt-auto text-center" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">RSVP</a>
+    </article>
+    <article class="flex flex-col rounded-xl bg-white border border-slate-200 p-6 hover:border-accent hover:shadow-lg transition">
+      <time datetime="2027-02-26" class="text-2xl font-extrabold">26 Feb 2027</time>
+      <h3 class="mt-3 font-semibold text-lg">Batch Iftar mahfil</h3>
+      <p class="mt-1 mb-5 text-slate-600">Venue: Local community center (TBA)</p>
+      <a class="btn accent mt-auto text-center" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">RSVP</a>
+    </article>
+    <article class="flex flex-col rounded-xl bg-white border border-slate-200 p-6 hover:border-accent hover:shadow-lg transition">
+      <time datetime="2027-03-12" class="text-2xl font-extrabold">12 Mar 2027</time>
+      <h3 class="mt-3 font-semibold text-lg">Eid reunion</h3>
+      <p class="mt-1 mb-5 text-slate-600">Venue: To be decided by the batch</p>
+      <a class="btn accent mt-auto text-center" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">RSVP</a>
+    </article>
+  </div>
+</section>
+</main>
+
+<!-- ========== FOOTER (EDIT social links and email) ========== -->
+<footer id="contact" class="bg-[#E0EDFC] text-slate-700">
+  <div class="wrap py-14 grid md:grid-cols-3 gap-8">
+    <div>
+      <h2 class="text-ink font-extrabold text-lg">Ekhlasian SSC '22 Alumni</h2>
+      <p class="mt-2">Once classmates, always family.</p>
+      <a class="btn accent mt-5" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">Register</a>
+    </div>
+    <div>
+      <h3 class="text-ink font-semibold mb-2">Quick links</h3>
+      <a class="block py-1 hover:text-accent" href="#about">About</a>
+      <a class="block py-1 hover:text-accent" href="#memories">Memories</a>
+      <a class="block py-1 hover:text-accent" href="#events">Events</a>
+    </div>
+    <div>
+      <h3 class="text-ink font-semibold mb-2">Contact</h3>
+      <a class="block py-1 hover:text-accent" href="mailto:alumni@example.com">alumni@example.com</a>
+      <p class="py-1">+880 1XXX-XXXXXX</p>
+      <div class="flex gap-4 mt-2">
+        <!-- EDIT: put your real group/page URLs in href -->
+        <a class="hover:text-accent" target="_blank" rel="noopener" href="https://facebook.com/groups/">Facebook group</a>
+        <a class="hover:text-accent" target="_blank" rel="noopener" href="https://instagram.com/">Instagram</a>
+        <a class="hover:text-accent" target="_blank" rel="noopener" href="https://youtube.com/">YouTube</a>
+      </div>
+    </div>
+  </div>
+  <p class="border-t border-blue-200 text-center text-sm py-5 px-4">© <span id="year">2026</span> Ekhlasian SSC '22 Alumni. All rights reserved.</p>
+</footer>
+
+<script>
+  // EDIT: gallery photos as [image URL, caption]
+  const photos = [
+    ['photo-1580582932707-520aed937b7b', 'Our classroom days'],
+    ['photo-1522202176988-66273c2fd55f', 'Group study, mostly gossip'],
+    ['photo-1523050854058-8df90110c9f1', 'Big dreams'],
+    ['photo-1517486808906-6ca8b3f04846', 'Tiffin-time adda'],
+    ['photo-1509062522246-3755977927d7', 'Lessons we remember'],
+    ['photo-1511632765486-a01980e01a18', 'Friends for life']
+  ];
+  document.getElementById('gallery').innerHTML = photos.map(([id, caption]) => `
+    <figure class="group relative overflow-hidden rounded-xl bg-blue-100 aspect-[4/3]">
+      <img src="https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=70" alt="${caption}" loading="lazy"
+        class="w-full h-full object-cover transition duration-500 group-hover:scale-110" onerror="this.style.display='none'">
+      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${caption}</figcaption>
+    </figure>`).join('');
+
+  // Mobile menu
+  const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  function setMenu(open) {
+    menu.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.textContent = open ? '✕' : '☰';
+  }
+  btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+  menu.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+
+  // Scroll reveal (content stays visible if unsupported)
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+    }), { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('show'));
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
