@@ -16,6 +16,7 @@
 </script>
 <style>
   section[id] { scroll-margin-top: 4rem; }
+  [hidden] { display:none !important; }
   :focus-visible { outline: 3px solid #2563EB; outline-offset: 3px; }
   .btn { display:inline-block; border-radius:.5rem; padding:.8rem 1.4rem; font-weight:600; transition:transform .2s, background-color .2s; }
   .btn:hover { transform:translateY(-2px); }
@@ -23,8 +24,6 @@
   .accent:hover { background:#1D4ED8; }
   .h2 { font-size:clamp(1.8rem,4vw,2.5rem); font-weight:800; letter-spacing:-.02em; line-height:1.15; }
   .wrap { max-width:72rem; margin:auto; padding-left:1.25rem; padding-right:1.25rem; }
-  .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s, transform .6s; }
-  .reveal.show { opacity:1; transform:none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior:auto !important; }
     * { transition:none !important; }
@@ -40,6 +39,7 @@
     <ul class="hidden md:flex gap-7 text-sm text-slate-600">
       <li><a class="hover:text-accent" href="#home">Home</a></li>
       <li><a class="hover:text-accent" href="#about">About</a></li>
+      <li><a class="hover:text-accent" href="#directory">Alumni</a></li>
       <li><a class="hover:text-accent" href="#memories">Memories</a></li>
       <li><a class="hover:text-accent" href="#events">Events</a></li>
       <li><a class="hover:text-accent" href="#contact">Contact</a></li>
@@ -52,6 +52,7 @@
   <div id="menu" class="hidden md:hidden border-t border-blue-100 px-5 pb-4">
     <a class="block py-3" href="#home">Home</a>
     <a class="block py-3" href="#about">About</a>
+    <a class="block py-3" href="#directory">Alumni</a>
     <a class="block py-3" href="#memories">Memories</a>
     <a class="block py-3" href="#events">Events</a>
     <a class="block py-3" href="#contact">Contact</a>
@@ -61,7 +62,7 @@
 <main>
 <!-- ========== HERO ========== -->
 <!-- EDIT: replace the background image URL with your own school or batch photo -->
-<section id="home" class="relative bg-[#EFF6FF] text-ink bg-cover bg-center"
+<section id="home" data-page="home" class="relative bg-[#EFF6FF] text-ink bg-cover bg-center"
   style="background-image:linear-gradient(100deg,rgba(239,246,255,.97) 45%,rgba(239,246,255,.78)),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=70')">
   <div class="wrap py-24 md:py-36 grid md:grid-cols-[1fr_auto] items-center gap-10">
     <div class="max-w-2xl">
@@ -78,7 +79,7 @@
 </section>
 
 <!-- ========== QUICK STATS (EDIT numbers and labels) ========== -->
-<section aria-label="Batch highlights" class="bg-blue-100">
+<section data-page="home" aria-label="Batch highlights" class="bg-blue-100">
   <dl class="wrap py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
     <div><dt class="text-3xl font-extrabold">SSC '22</dt><dd class="font-medium">Our batch</dd></div>
     <div><dt class="text-3xl font-extrabold">100+</dt><dd class="font-medium">Friends</dd></div>
@@ -88,7 +89,7 @@
 </section>
 
 <!-- ========== ABOUT (EDIT story text) ========== -->
-<section id="about" class="wrap py-20 grid md:grid-cols-2 gap-10 reveal">
+<section id="about" data-page="about" class="wrap py-20 grid md:grid-cols-2 gap-10">
   <div>
     <h2 class="h2">School ended. Our story didn’t.</h2>
     <p class="mt-5 text-slate-600 leading-relaxed">After SSC, we scattered into different colleges, universities, jobs and cities. This community keeps us one message away from each other.</p>
@@ -100,35 +101,35 @@
   </ul>
 </section>
 
-<!-- ========== DIRECTORY PREVIEW ========== -->
-<section id="directory" class="bg-[#EAF3FF] py-20">
-  <div class="wrap reveal">
+<!-- ========== ALUMNI DIRECTORY ========== -->
+<section id="directory" data-page="directory" class="bg-[#EAF3FF] py-20">
+  <div class="wrap">
     <div class="max-w-2xl">
       <h2 class="h2">Put your name back on the roll call</h2>
       <p class="mt-4 text-slate-600">Submit your info so friends can find you, event invites reach you, and batchmates know who to ask for help. It only takes a few minutes.</p>
       <a class="btn accent mt-6" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">Submit Your Info</a>
     </div>
-    <p class="mt-12 mb-4 text-sm text-slate-600">Sample profiles showing how the directory will look</p>
-    <!-- EDIT: copy an <article> to add a friend -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <article class="rounded-xl bg-white text-ink shadow-sm p-5 border-t-4 border-accent hover:-translate-y-1 transition"><div class="w-14 h-14 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">RA</div><h3 class="mt-4 font-semibold">Rahim Ahmed</h3><p class="text-sm text-slate-600">BSc in CSE<br>Sample University</p></article>
-      <article class="rounded-xl bg-white text-ink shadow-sm p-5 border-t-4 border-accent hover:-translate-y-1 transition"><div class="w-14 h-14 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">NK</div><h3 class="mt-4 font-semibold">Nusrat Karim</h3><p class="text-sm text-slate-600">MBBS student<br>Sample Medical College</p></article>
-      <article class="rounded-xl bg-white text-ink shadow-sm p-5 border-t-4 border-accent hover:-translate-y-1 transition"><div class="w-14 h-14 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">TH</div><h3 class="mt-4 font-semibold">Tanvir Hasan</h3><p class="text-sm text-slate-600">BBA student<br>Sample College</p></article>
-      <article class="rounded-xl bg-white text-ink shadow-sm p-5 border-t-4 border-accent hover:-translate-y-1 transition"><div class="w-14 h-14 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">SI</div><h3 class="mt-4 font-semibold">Sadia Islam</h3><p class="text-sm text-slate-600">Graphic designer<br>Freelance</p></article>
+    <div class="mt-10 mb-4 flex flex-col sm:flex-row gap-3">
+      <input id="search" type="search" aria-label="Search alumni" placeholder="Search name, institution, city, blood group" class="flex-1 rounded-lg border border-blue-200 bg-white px-4 py-3">
+      <select id="group" aria-label="Filter by group" class="rounded-lg border border-blue-200 bg-white px-4 py-3">
+        <option value="">All groups</option><option>Science</option><option>Business Studies</option><option>Humanities</option>
+      </select>
     </div>
+    <p id="count" class="mb-4 text-sm text-slate-600" aria-live="polite"></p>
+    <div id="people" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </div>
 </section>
 
 <!-- ========== GALLERY ========== -->
-<!-- EDIT: change each img src and caption. You can use local files, e.g. src="photos/1.jpg" -->
-<section id="memories" class="wrap py-20 reveal">
+<!-- EDIT: photos and captions are in the "photos" list inside the script below -->
+<section id="memories" data-page="memories" class="wrap py-20">
   <h2 class="h2">Memories we keep</h2>
   <p class="mt-3 mb-8 text-slate-600">Placeholder photos for now. Send us yours.</p>
   <div id="gallery" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 </section>
 
 <!-- ========== EVENTS (EDIT dates, venues, details) ========== -->
-<section id="events" class="wrap py-20 border-t border-slate-200 reveal">
+<section id="events" data-page="events" class="wrap py-20 border-t border-slate-200">
   <h2 class="h2">Upcoming reunions</h2>
   <p class="mt-3 mb-8 text-slate-600">Dates and venues are tentative until announced in the group.</p>
   <div class="grid md:grid-cols-3 gap-5">
@@ -152,10 +153,18 @@
     </article>
   </div>
 </section>
+
+<!-- ========== CONTACT PAGE (EDIT) ========== -->
+<section id="contact" data-page="contact" class="wrap py-20">
+  <h2 class="h2">Contact us</h2>
+  <p class="mt-3 text-slate-600">Want to help organize, share photos or correct your profile? Write to us.</p>
+  <p class="mt-6"><a class="text-accent font-semibold" href="mailto:alumni@example.com">alumni@example.com</a></p>
+  <p class="mt-2">+880 1XXX-XXXXXX</p>
+</section>
 </main>
 
 <!-- ========== FOOTER (EDIT social links and email) ========== -->
-<footer id="contact" class="bg-[#E0EDFC] text-slate-700">
+<footer class="bg-[#E0EDFC] text-slate-700">
   <div class="wrap py-14 grid md:grid-cols-3 gap-8">
     <div>
       <h2 class="text-ink font-extrabold text-lg">Ekhlasian SSC '22 Alumni</h2>
@@ -165,6 +174,7 @@
     <div>
       <h3 class="text-ink font-semibold mb-2">Quick links</h3>
       <a class="block py-1 hover:text-accent" href="#about">About</a>
+      <a class="block py-1 hover:text-accent" href="#directory">Alumni</a>
       <a class="block py-1 hover:text-accent" href="#memories">Memories</a>
       <a class="block py-1 hover:text-accent" href="#events">Events</a>
     </div>
@@ -200,6 +210,46 @@
       <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${caption}</figcaption>
     </figure>`).join('');
 
+  // ===== ALUMNI DETAILS: ek jon er jonno ek ta { } line =====
+  // photo: "photos/rahim.jpg" (na thakle "" rakhun)
+  const alumni = [
+    { name:"Rahim Ahmed", group:"Science", study:"BSc in CSE, Sample University", city:"Dhaka", blood:"B+", photo:"", link:"" },
+    { name:"Nusrat Karim", group:"Science", study:"MBBS, Sample Medical College", city:"Chattogram", blood:"O+", photo:"", link:"" },
+    { name:"Tanvir Hasan", group:"Business Studies", study:"BBA, Sample College", city:"Sylhet", blood:"A+", photo:"", link:"" },
+    { name:"Sadia Islam", group:"Humanities", study:"Graphic designer, Freelance", city:"Dhaka", blood:"AB+", photo:"", link:"" }
+  ];
+  const esc = t => String(t || '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const search = document.getElementById('search'), group = document.getElementById('group');
+  function showAlumni() {
+    const q = search.value.trim().toLowerCase();
+    const list = alumni.filter(p => (!group.value || p.group === group.value) &&
+      [p.name, p.study, p.city, p.blood].join(' ').toLowerCase().includes(q));
+    document.getElementById('count').textContent = list.length ? `${list.length} profiles (sample data)` : 'No match. Try another name.';
+    document.getElementById('people').innerHTML = list.map(p => `
+      <article class="rounded-xl bg-white shadow-sm border-t-4 border-accent p-5">
+        ${p.photo ? `<img src="${esc(p.photo)}" alt="" class="w-16 h-16 rounded-full object-cover">`
+          : `<div class="w-16 h-16 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">${esc(p.name.split(' ').map(w => w[0]).slice(0,2).join(''))}</div>`}
+        <h3 class="mt-4 font-semibold">${esc(p.name)}</h3>
+        <p class="text-sm text-slate-600">${esc(p.study)}<br>${esc(p.group)}, ${esc(p.city)}<br>Blood group: ${esc(p.blood)}</p>
+        ${p.link.startsWith('https://') ? `<a class="text-sm text-accent font-semibold" target="_blank" rel="noopener" href="${esc(p.link)}">Profile</a>` : ''}
+      </article>`).join('');
+  }
+  search.addEventListener('input', showAlumni);
+  group.addEventListener('change', showAlumni);
+  showAlumni();
+
+  // ===== PAGES =====
+  // Notun page: <section id="xyz" data-page="xyz"> banan, ar menu te href="#xyz" din
+  const pages = document.querySelectorAll('[data-page]');
+  function showPage() {
+    const id = location.hash.slice(1);
+    const current = [...pages].some(p => p.dataset.page === id) ? id : 'home';
+    pages.forEach(p => p.hidden = p.dataset.page !== current);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', showPage);
+  showPage();
+
   // Mobile menu
   const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
   function setMenu(open) {
@@ -210,16 +260,6 @@
   }
   btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
   menu.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
-
-  // Scroll reveal (content stays visible if unsupported)
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
-    }), { threshold: 0.05 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('show'));
-  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
