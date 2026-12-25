@@ -187,19 +187,29 @@
 <script>
   // EDIT: gallery photos as [image URL, caption]
   const photos = [
-    ['WhatsApp Image 2026-12-25 at 9.47.16 PM.jpeg', 'Our classroom days'],
-    ['WhatsApp Image 2026-12-25 at 9.46.50 PM.jpeg', 'Group study, mostly gossip'],
+    ['memories/pic1.jpg', 'Our classroom days'],
+    ['memories/pic2.jpg', 'Group study, mostly gossip'],
     ['photo-1523050854058-8df90110c9f1', 'Big dreams'],
     ['photo-1517486808906-6ca8b3f04846', 'Tiffin-time adda'],
     ['photo-1509062522246-3755977927d7', 'Lessons we remember'],
     ['photo-1511632765486-a01980e01a18', 'Friends for life']
   ];
-  document.getElementById('gallery').innerHTML = photos.map(([id, caption]) => `
+
+  const getPhotoSrc = src => {
+    const val = String(src || '').trim();
+    if (/^https?:\/\//i.test(val)) return val;
+    if (val.includes('/') || /\.(jpe?g|png|webp|gif)$/i.test(val)) return encodeURI(val);
+    return `https://images.unsplash.com/${val}?auto=format&fit=crop&w=800&q=70`;
+  };
+
+  document.getElementById('gallery').innerHTML = photos.map(([src, caption]) => `
     <figure class="group relative overflow-hidden rounded-xl bg-blue-100 aspect-[4/3]">
-      <img src="https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=70" alt="${caption}" loading="lazy"
+      <img src="${esc(getPhotoSrc(src))}" alt="${esc(caption)}" loading="lazy"
         class="w-full h-full object-cover transition duration-500 group-hover:scale-110" onerror="this.style.display='none'">
-      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${caption}</figcaption>
+      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${esc(caption)}</figcaption>
     </figure>`).join('');
+
+
 
   // ===== ALUMNI DETAILS: ek jon er jonno ek ta { } line ===== 
   // photo: "photos/rahim.jpg" (na thakle "" rakhun)
