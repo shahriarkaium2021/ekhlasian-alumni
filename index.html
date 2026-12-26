@@ -186,14 +186,15 @@
 
 <script>
   // EDIT: gallery photos as [image URL or path, caption]
-  const photos = [
-    ['memories/pic1.jpg', 'Our classroom days'],
-    ['memories/pic2.jpg', 'Group study, mostly gossip'],
+const photos = [
+    ['memories/pic1.jpeg', 'Our classroom days'],
+    ['memories/pic2.jpeg', 'Group study, mostly gossip'],
     ['photo-1523050854058-8df90110c9f1', 'Big dreams'],
     ['photo-1517486808906-6ca8b3f04846', 'Tiffin-time adda'],
     ['photo-1509062522246-3755977927d7', 'Lessons we remember'],
     ['photo-1511632765486-a01980e01a18', 'Friends for life']
   ];
+
 
   const esc = t => String(t || '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
