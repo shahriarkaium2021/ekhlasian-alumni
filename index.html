@@ -183,6 +183,7 @@
   </div>
   <p class="border-t border-blue-200 text-center text-sm py-5 px-4">© <span id="year">2026</span> Ekhlasian SSC '22 Alumni. All rights reserved.</p>
 </footer>
+
 <script>
   // EDIT: gallery photos as [image URL or path, caption]
   const photos = [
@@ -203,10 +204,22 @@
     return `https://images.unsplash.com/${val}?auto=format&fit=crop&w=800&q=70`;
   };
 
+  const swapExt = img => {
+    if (img.dataset.triedAlt) {
+      img.style.display = 'none';
+      return;
+    }
+    img.dataset.triedAlt = '1';
+    img.src = img.src.endsWith('.jpg')
+      ? img.src.replace(/\.jpg$/i, '.jpeg')
+      : img.src.replace(/\.jpeg$/i, '.jpg');
+  };
+
   document.getElementById('gallery').innerHTML = photos.map(([src, caption]) => `
     <figure class="group relative overflow-hidden rounded-xl bg-blue-100 aspect-[4/3]">
       <img src="${esc(getPhotoSrc(src))}" alt="${esc(caption)}" loading="lazy"
-        class="w-full h-full object-cover transition duration-500 group-hover:scale-110" onerror="this.style.display='none'">
+        class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+        onerror="swapExt(this)">
       <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${esc(caption)}</figcaption>
     </figure>`).join('');
 
@@ -287,4 +300,5 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+</body>
 </html>
