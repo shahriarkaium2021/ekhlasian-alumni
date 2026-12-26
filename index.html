@@ -183,17 +183,18 @@
   </div>
   <p class="border-t border-blue-200 text-center text-sm py-5 px-4">© <span id="year">2026</span> Ekhlasian SSC '22 Alumni. All rights reserved.</p>
 </footer>
-
 <script>
-  // EDIT: gallery photos as [image URL, caption]
+  // EDIT: gallery photos as [image URL or path, caption]
   const photos = [
-    ['memories/pic1.jpeg', 'Our classroom days'],
-    ['memories/pic2.jpeg', 'Group study, mostly gossip'],
+    ['memories/pic1.jpg', 'Our classroom days'],
+    ['memories/pic2.jpg', 'Group study, mostly gossip'],
     ['photo-1523050854058-8df90110c9f1', 'Big dreams'],
     ['photo-1517486808906-6ca8b3f04846', 'Tiffin-time adda'],
     ['photo-1509062522246-3755977927d7', 'Lessons we remember'],
     ['photo-1511632765486-a01980e01a18', 'Friends for life']
   ];
+
+  const esc = t => String(t || '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
   const getPhotoSrc = src => {
     const val = String(src || '').trim();
@@ -209,9 +210,7 @@
       <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${esc(caption)}</figcaption>
     </figure>`).join('');
 
-
-
-  // ===== ALUMNI DETAILS: ek jon er jonno ek ta { } line ===== 
+  // ===== ALUMNI DETAILS: ek jon er jonno ek ta { } line =====
   // photo: "photos/rahim.jpg" (na thakle "" rakhun)
   const alumni = [
     { name:"Md Shariar Kaium", group:"Science", study:"EEE, SUST", city:"Sylhet", blood:"A+", photo:"", link:"" },
@@ -226,9 +225,8 @@
     { name:"TANVIR RAHMAN RUDRO", group:"Science", study:"Tongmyong University ", city:"South Korea", blood:"B+", photo:"", link:"" },
     { name:"Baytul Mahmud Sajid", group:"Science", study:"Daffodil International University ", city:"Dhaka", blood:"A+", photo:"", link:"" },
     { name:"Md Ahad hossain bhuiya", group:"Science", study:"Government Tolaram College", city:"Narayanganj", blood:"O+", photo:"", link:"" },
-    { name:"Md Mahabub Hossain ", group:"Business Studies", study:"Dhaka College", city:"Dhaka", blood:"A+", photo:"", link:"" },   
+    { name:"Md Mahabub Hossain ", group:"Business Studies", study:"Dhaka College", city:"Dhaka", blood:"A+", photo:"", link:"" },
   ];
-  const esc = t => String(t || '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const search = document.getElementById('search'), group = document.getElementById('group');
 
   function showAlumni() {
@@ -266,7 +264,6 @@
   showAlumni();
 
   // ===== PAGES =====
-  // Notun page: <section id="xyz" data-page="xyz"> banan, ar menu te href="#xyz" din
   const pages = document.querySelectorAll('[data-page]');
   function showPage() {
     const id = location.hash.slice(1);
@@ -290,5 +287,4 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-</body>
 </html>
