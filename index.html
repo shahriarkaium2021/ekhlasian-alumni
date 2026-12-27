@@ -501,6 +501,18 @@
     currentList = alumni.filter(p => (!group.value || (p.group || '').trim() === group.value) &&
       [p.name, p.group, p.roll, p.institution, p.subject, p.address, p.blood, p.update].join(' ').toLowerCase().includes(q));
     document.getElementById('count').textContent = currentList.length ? '' : 'No match. Try another name.';
+
+      const parseRoll = r => {
+      const digits = String(r || '').replace(/\D/g, '');
+      return digits ? Number(digits) : Number.MAX_SAFE_INTEGER;
+    };
+
+    currentList.sort((a, b) => {
+      const diff = parseRoll(a.roll) - parseRoll(b.roll);
+      if (diff !== 0) return diff;
+      return String(a.name || '').localeCompare(String(b.name || ''));
+    });
+    
     peopleEl.innerHTML = currentList.map((p, idx) => {
       const name = (p.name || '').trim();
       const grp = (p.group || '').trim();
