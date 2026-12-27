@@ -109,7 +109,7 @@
       <a class="btn accent mt-6" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">Submit Your Info</a>
     </div>
     <div class="mt-10 mb-4 flex flex-col sm:flex-row gap-3">
-      <input id="search" type="search" aria-label="Search alumni" placeholder="Search name, institution, subject, city, blood group, roll" class="flex-1 rounded-lg border border-blue-200 bg-white px-4 py-3">
+      <input id="search" type="search" aria-label="Search alumni" placeholder="Search name, institution, subject, address, blood group, roll" class="flex-1 rounded-lg border border-blue-200 bg-white px-4 py-3">
       <select id="group" aria-label="Filter by group" class="rounded-lg border border-blue-200 bg-white px-4 py-3">
         <option value="">All groups</option><option>Science</option><option>Business Studies</option><option>Humanities</option>
       </select>
@@ -122,7 +122,7 @@
 <!-- ========== GALLERY ========== -->
 <section id="memories" data-page="memories" class="wrap py-20">
   <h2 class="h2">Memories we keep</h2>
-  <p class="mt-3 mb-8 text-slate-600">Placeholder photos for now. Send us yours.</p>
+  <p class="mt-3 mb-8 text-slate-600">Click any memory card to view all photos in that album.</p>
   <div id="gallery" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 </section>
 
@@ -190,15 +190,76 @@
   </div>
 </div>
 
+<!-- ========== MEMORY ALBUM LIGHTBOX MODAL ========== -->
+<div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="memoryModalTitle">
+  <div class="relative w-full max-w-3xl rounded-2xl bg-white p-4 sm:p-6 shadow-2xl">
+    <div class="flex items-center justify-between gap-4 pb-3 border-b border-slate-100">
+      <div>
+        <h3 id="memoryModalTitle" class="text-lg font-bold text-ink"></h3>
+        <p id="memoryCounter" class="text-xs text-slate-500"></p>
+      </div>
+      <button id="closeMemoryModal" class="rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label="Close album">✕</button>
+    </div>
+
+    <div class="relative mt-4 overflow-hidden rounded-xl bg-slate-900 aspect-[16/10] flex items-center justify-center">
+      <img id="memoryMainImg" src="" alt="" class="w-full h-full object-contain" onerror="swapExt(this)">
+      <button id="prevMemoryBtn" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 px-3 py-2 text-sm font-bold text-ink shadow hover:bg-white" aria-label="Previous photo">‹</button>
+      <button id="nextMemoryBtn" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 px-3 py-2 text-sm font-bold text-ink shadow hover:bg-white" aria-label="Next photo">›</button>
+    </div>
+
+    <p id="memoryPhotoCaption" class="mt-3 text-sm text-slate-600 text-center"></p>
+    <div id="memoryThumbs" class="mt-3 flex gap-2 overflow-x-auto pb-1"></div>
+  </div>
+</div>
+
 <script>
-  // EDIT: gallery photos as [image URL or path, caption]
-  const photos = [
-    ['memories/pic2.jpeg','Last day of class · 16 May 2022'], 
-    ['memories/pic1.jpeg','Back-benchers & brotherhood'],
-    ['photo-1523050854058-8df90110c9f1', 'Big dreams'],
-    ['photo-1517486808906-6ca8b3f04846', 'Tiffin-time adda'],
-    ['photo-1509062522246-3755977927d7', 'Lessons we remember'],
-    ['photo-1511632765486-a01980e01a18', 'Friends for life']
+  // EDIT: memory albums as { title, cover, items: [[src, note], ...] }
+  const albums = [
+    {
+      title: 'Last day of class · 16 May 2022',
+      cover: 'memories/pic2.jpeg',
+      items: [
+        ['memories/pic2.jpeg', 'Last day of class · 16 May 2022'],
+        ['memories/pic1.jpeg', 'Signing shirts and taking group shots']
+      ]
+    },
+    {
+      title: 'Back-benchers & brotherhood',
+      cover: 'memories/pic1.jpeg',
+      items: [
+        ['memories/pic1.jpeg', 'Back-benchers & brotherhood'],
+        ['photo-1511632765486-a01980e01a18', 'After-bell hangouts']
+      ]
+    },
+    {
+      title: 'Big dreams',
+      cover: 'photo-1523050854058-8df90110c9f1',
+      items: [
+        ['photo-1523050854058-8df90110c9f1', 'Big dreams'],
+        ['photo-1509062522246-3755977927d7', 'Future goals']
+      ]
+    },
+    {
+      title: 'Tiffin-time adda',
+      cover: 'photo-1517486808906-6ca8b3f04846',
+      items: [
+        ['photo-1517486808906-6ca8b3f04846', 'Tiffin-time adda']
+      ]
+    },
+    {
+      title: 'Lessons we remember',
+      cover: 'photo-1509062522246-3755977927d7',
+      items: [
+        ['photo-1509062522246-3755977927d7', 'Lessons we remember']
+      ]
+    },
+    {
+      title: 'Friends for life',
+      cover: 'photo-1511632765486-a01980e01a18',
+      items: [
+        ['photo-1511632765486-a01980e01a18', 'Friends for life']
+      ]
+    }
   ];
 
   const esc = t => String(t || '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -207,7 +268,7 @@
     const val = String(src || '').trim();
     if (/^https?:\/\//i.test(val)) return val;
     if (val.includes('/') || /\.(jpe?g|png|webp|gif)$/i.test(val)) return encodeURI(val);
-    return `https://images.unsplash.com/${val}?auto=format&fit=crop&w=800&q=70`;
+    return `https://images.unsplash.com/${val}?auto=format&fit=crop&w=1000&q=75`;
   };
 
   const swapExt = img => {
@@ -221,47 +282,126 @@
       : img.src.replace(/\.jpeg$/i, '.jpg');
   };
 
-  document.getElementById('gallery').innerHTML = photos.map(([src, caption]) => `
-    <figure class="group relative overflow-hidden rounded-xl bg-blue-100 aspect-[4/3]">
-      <img src="${esc(getPhotoSrc(src))}" alt="${esc(caption)}" loading="lazy"
+  const galleryEl = document.getElementById('gallery');
+  galleryEl.innerHTML = albums.map((album, idx) => {
+    const count = Array.isArray(album.items) ? album.items.length : 1;
+    return `
+    <figure data-album-idx="${idx}" tabindex="0" role="button" class="group relative overflow-hidden rounded-xl bg-blue-100 aspect-[4/3] cursor-pointer">
+      <img src="${esc(getPhotoSrc(album.cover))}" alt="${esc(album.title)}" loading="lazy"
         class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
         onerror="swapExt(this)">
-      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${esc(caption)}</figcaption>
-    </figure>`).join('');
+      <span class="absolute top-3 right-3 rounded-full bg-slate-900/75 px-2.5 py-1 text-xs font-semibold text-white">${count} photos</span>
+      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${esc(album.title)}</figcaption>
+    </figure>`;
+  }).join('');
+
+  // Memory Album Lightbox logic
+  const memoryModal = document.getElementById('memoryModal');
+  const closeMemoryModal = document.getElementById('closeMemoryModal');
+  const memoryModalTitle = document.getElementById('memoryModalTitle');
+  const memoryCounter = document.getElementById('memoryCounter');
+  const memoryMainImg = document.getElementById('memoryMainImg');
+  const memoryPhotoCaption = document.getElementById('memoryPhotoCaption');
+  const memoryThumbs = document.getElementById('memoryThumbs');
+  const prevMemoryBtn = document.getElementById('prevMemoryBtn');
+  const nextMemoryBtn = document.getElementById('nextMemoryBtn');
+
+  let activeAlbumIdx = 0;
+  let activePhotoIdx = 0;
+
+  function renderMemorySlide() {
+    const album = albums[activeAlbumIdx];
+    if (!album) return;
+    const items = (album.items && album.items.length) ? album.items : [[album.cover, album.title]];
+    activePhotoIdx = (activePhotoIdx + items.length) % items.length;
+    const [src, note] = items[activePhotoIdx];
+
+    memoryModalTitle.textContent = album.title;
+    memoryCounter.textContent = `${activePhotoIdx + 1} / ${items.length}`;
+    memoryMainImg.dataset.triedAlt = '';
+    memoryMainImg.style.display = '';
+    memoryMainImg.src = getPhotoSrc(src);
+    memoryMainImg.alt = note || album.title;
+    memoryPhotoCaption.textContent = note || '';
+
+    memoryThumbs.innerHTML = items.map(([thumbSrc, thumbNote], i) => `
+      <button type="button" data-thumb-idx="${i}" class="shrink-0 overflow-hidden rounded-lg border-2 ${i === activePhotoIdx ? 'border-accent' : 'border-transparent opacity-70 hover:opacity-100'} w-16 h-12 bg-slate-100">
+        <img src="${esc(getPhotoSrc(thumbSrc))}" alt="${esc(thumbNote || album.title)}" class="w-full h-full object-cover" onerror="swapExt(this)">
+      </button>
+    `).join('');
+  }
+
+  function openMemoryAlbum(idx) {
+    activeAlbumIdx = idx;
+    activePhotoIdx = 0;
+    renderMemorySlide();
+    memoryModal.classList.remove('hidden');
+    memoryModal.classList.add('flex');
+  }
+
+  function hideMemoryModal() {
+    memoryModal.classList.add('hidden');
+    memoryModal.classList.remove('flex');
+  }
+
+  galleryEl.addEventListener('click', e => {
+    const card = e.target.closest('[data-album-idx]');
+    if (!card) return;
+    openMemoryAlbum(Number(card.dataset.albumIdx));
+  });
+
+  galleryEl.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('[data-album-idx]');
+    if (!card) return;
+    e.preventDefault();
+    openMemoryAlbum(Number(card.dataset.albumIdx));
+  });
+
+  prevMemoryBtn.addEventListener('click', () => { activePhotoIdx -= 1; renderMemorySlide(); });
+  nextMemoryBtn.addEventListener('click', () => { activePhotoIdx += 1; renderMemorySlide(); });
+  memoryThumbs.addEventListener('click', e => {
+    const thumb = e.target.closest('[data-thumb-idx]');
+    if (!thumb) return;
+    activePhotoIdx = Number(thumb.dataset.thumbIdx);
+    renderMemorySlide();
+  });
+  closeMemoryModal.addEventListener('click', hideMemoryModal);
+  memoryModal.addEventListener('click', e => { if (e.target === memoryModal) hideMemoryModal(); });
 
   // ===== ALUMNI DETAILS =====
-  // Fields: name, group, roll (Class 10 roll), institution, subject, city, blood, phone, update, facebook, email, photo
+  // Fields: name, group, roll (Class 10 roll), institution, subject, address, blood, phone, update, facebook, email, photo
   const alumni = [
-    { name:"Md Shariar Kaium", group:"Science", roll:"004", institution:"SUST", subject:"EEE", city:"Sylhet", blood:"A+", phone:"01792282862", update:"", facebook:"", email:"shahriarkaium2021@gmail.com", photo:"avatars/shariar.jpeg" },
-    { name:"Mueez Ahmed Arnob", group:"Science", roll:"", institution:"Sher-E-Bangla Medical College", subject:"MBBS", city:"Barishal", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Saad Ibn Ahiz", group:"Science", roll:"", institution:"Green University of Bangladesh", subject:"EEE", city:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Md Afzal Abir", group:"Science", roll:"", institution:"Ahsanullah University of Science and Technology (AUST)", subject:"IPE", city:"Dhaka", blood:"", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Tasmim Akter", group:"Science", roll:"", institution:"State University of Bangladesh", subject:"", city:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Hasibul Hasan Siam", group:"Business Studies", roll:"", institution:"Jagannath University", subject:"", city:"Dhaka", blood:"AB-", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Bhuiyan Md Shahaharia", group:"Science", roll:"", institution:"Tokyo University of Technology", subject:"", city:"Japan", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Mahmudur Rahman", group:"Business Studies", roll:"", institution:"Government Tolaram College", subject:"", city:"Narayanganj", blood:"AB+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Sajib Ahammed Chanchal", group:"Science", roll:"", institution:"Daffodil International University", subject:"", city:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"TANVIR RAHMAN RUDRO", group:"Science", roll:"", institution:"Tongmyong University", subject:"", city:"South Korea", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Baytul Mahmud Sajid", group:"Science", roll:"", institution:"Daffodil International University", subject:"", city:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Md Ahad hossain bhuiya", group:"Science", roll:"", institution:"Government Tolaram College", subject:"", city:"Narayanganj", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Md Mahabub Hossain", group:"Business Studies", roll:"", institution:"Dhaka College", subject:"", city:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Habiba Anjum Nafisa", group:"Business Studies", roll:"", institution:"Dhaka International University", subject:"", city:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Md.Tanvir Hossain Khan", group:"Science", roll:"", institution:"Green University Of Bangladesh", subject:"", city:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Bappy sheikh", group:"Science", roll:"", institution:"Green university of Bangladesh", subject:"", city:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Md.Yasin Molla", group:"Business Studies", roll:"", institution:"National University", subject:"", city:"Dhaka", blood:"AB+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"MD.RIFAT ISLAM", group:"Business Studies", roll:"", institution:"National University", subject:"", city:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Sakhaoat Hasan Miraj", group:"Business Studies", roll:"", institution:"Donia University", subject:"", city:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"MD Nuraloam Rafsan", group:"Business Studies", roll:"", institution:"Dhaka College", subject:"", city:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Chowa Sultana Jubaida", group:"Science", roll:"", institution:"Seojeong University", subject:"", city:"South Korea", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Mst.Sumona Akter Jerin", group:"Business Studies", roll:"", institution:"Govt.Tolaram College", subject:"", city:"Narayanganj", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Nafisa Anjum Surovi", group:"Business Studies", roll:"", institution:"Dhaka Central university", subject:"", city:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Maisha Tasnim Mim", group:"Science", roll:"", institution:"United International University", subject:"", city:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Tasmia Tabassum", group:"Science", roll:"", institution:"Japan Bangladesh Friendship College of Physiotherapy and Health Science", subject:"", city:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Mahathir Alal Arabi", group:"Science", roll:"", institution:"Tejgaon college", subject:"", city:"Dhaka", blood:"AB-", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"MD ASHRAFUL LIMON", group:"Business Studies", roll:"", institution:"East West japanese language school", subject:"", city:"Japan", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Rubaiya Tanjin oishi", group:"Science", roll:"", institution:"Southeast University", subject:"", city:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Nayeem Islam", group:"Business Studies", roll:"", institution:"Dania university", subject:"", city:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Nusrat Jahan Sanjida", group:"Science", roll:"", institution:"Green university of Bangladesh", subject:"", city:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" }
+    { name:"Md Shariar Kaium", group:"Science", roll:"004", institution:"SUST", subject:"EEE", address:"Sylhet", blood:"A+", phone:"01792282862", update:"", facebook:"", email:"shahriarkaium2021@gmail.com", photo:"avatars/shariar.jpeg" },
+    { name:"Mueez Ahmed Arnob", group:"Science", roll:"", institution:"Sher-E-Bangla Medical College", subject:"MBBS", address:"Barishal", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Saad Ibn Ahiz", group:"Science", roll:"", institution:"Green University of Bangladesh", subject:"EEE", address:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Md Afzal Abir", group:"Science", roll:"", institution:"Ahsanullah University of Science and Technology (AUST)", subject:"IPE", address:"Dhaka", blood:"", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Tasmim Akter", group:"Science", roll:"", institution:"State University of Bangladesh", subject:"", address:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Hasibul Hasan Siam", group:"Business Studies", roll:"", institution:"Jagannath University", subject:"", address:"Dhaka", blood:"AB-", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Bhuiyan Md Shahaharia", group:"Science", roll:"", institution:"Tokyo University of Technology", subject:"", address:"Japan", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Mahmudur Rahman", group:"Business Studies", roll:"", institution:"Government Tolaram College", subject:"", address:"Narayanganj", blood:"AB+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Sajib Ahammed Chanchal", group:"Science", roll:"", institution:"Daffodil International University", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"TANVIR RAHMAN RUDRO", group:"Science", roll:"", institution:"Tongmyong University", subject:"", address:"South Korea", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Baytul Mahmud Sajid", group:"Science", roll:"", institution:"Daffodil International University", subject:"", address:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Md Ahad hossain bhuiya", group:"Science", roll:"", institution:"Government Tolaram College", subject:"", address:"Narayanganj", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Md Mahabub Hossain", group:"Business Studies", roll:"", institution:"Dhaka College", subject:"", address:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Habiba Anjum Nafisa", group:"Business Studies", roll:"", institution:"Dhaka International University", subject:"", address:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Md.Tanvir Hossain Khan", group:"Science", roll:"", institution:"Green University Of Bangladesh", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Bappy sheikh", group:"Science", roll:"", institution:"Green university of Bangladesh", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Md.Yasin Molla", group:"Business Studies", roll:"", institution:"National University", subject:"", address:"Dhaka", blood:"AB+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"MD.RIFAT ISLAM", group:"Business Studies", roll:"", institution:"National University", subject:"", address:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Sakhaoat Hasan Miraj", group:"Business Studies", roll:"", institution:"Donia University", subject:"", address:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"MD Nuraloam Rafsan", group:"Business Studies", roll:"", institution:"Dhaka College", subject:"", address:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Chowa Sultana Jubaida", group:"Science", roll:"", institution:"Seojeong University", subject:"", address:"South Korea", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Mst.Sumona Akter Jerin", group:"Business Studies", roll:"", institution:"Govt.Tolaram College", subject:"", address:"Narayanganj", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Nafisa Anjum Surovi", group:"Business Studies", roll:"", institution:"Dhaka Central university", subject:"", address:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Maisha Tasnim Mim", group:"Science", roll:"", institution:"United International University", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Tasmia Tabassum", group:"Science", roll:"", institution:"Japan Bangladesh Friendship College of Physiotherapy and Health Science", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Mahathir Alal Arabi", group:"Science", roll:"", institution:"Tejgaon college", subject:"", address:"Dhaka", blood:"AB-", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"MD ASHRAFUL LIMON", group:"Business Studies", roll:"", institution:"East West japanese language school", subject:"", address:"Japan", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Rubaiya Tanjin oishi", group:"Science", roll:"", institution:"Southeast University", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Nayeem Islam", group:"Business Studies", roll:"", institution:"Dania university", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Nusrat Jahan Sanjida", group:"Science", roll:"", institution:"Green university of Bangladesh", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" }
   ];
 
   const search = document.getElementById('search');
@@ -286,7 +426,7 @@
     const roll = (p.roll || '').trim();
     const institution = (p.institution || '').trim();
     const subject = (p.subject || '').trim();
-    const city = (p.city || '').trim();
+    const address = (p.address || '').trim();
     const blood = (p.blood || '').trim();
     const phone = (p.phone || '').trim();
     const update = (p.update || '').trim();
@@ -304,9 +444,9 @@
     const rows = [
       institution ? `<p><strong class="text-ink">Institution:</strong> ${esc(institution)}</p>` : '',
       subject ? `<p><strong class="text-ink">Subject:</strong> ${esc(subject)}</p>` : '',
-      city ? `<p><strong class="text-ink">City:</strong> ${esc(city)}</p>` : '',
+      address ? `<p><strong class="text-ink">Address:</strong> ${esc(address)}</p>` : '',
       blood ? `<p><strong class="text-ink">Blood Group:</strong> ${esc(blood)}</p>` : '',
-      phone ? `<p><strong class="text-ink">Contact Number:</strong> <a href="tel:${esc(phoneHref || phone)}" class="text-accent hover:underline">${esc(phone)}</a></p>` : '',
+      phone ? `<p><strong class="text-ink">Contact:</strong> <a href="tel:${esc(phoneHref || phone)}" class="text-accent hover:underline">${esc(phone)}</a></p>` : '',
       update ? `<p><strong class="text-ink">Current Update:</strong> ${esc(update)}</p>` : '',
       facebook ? `<p><strong class="text-ink">Facebook:</strong> ${isSafeHttpUrl(facebook) ? `<a href="${esc(facebook)}" target="_blank" rel="noopener" class="text-accent hover:underline">Open Profile</a>` : esc(facebook)}</p>` : '',
       email ? `<p><strong class="text-ink">Email:</strong> <a href="mailto:${esc(email)}" class="text-accent hover:underline">${esc(email)}</a></p>` : ''
@@ -331,12 +471,21 @@
 
   closeModal.addEventListener('click', hideModal);
   modal.addEventListener('click', e => { if (e.target === modal) hideModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideModal(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      hideModal();
+      hideMemoryModal();
+    } else if (!memoryModal.classList.contains('hidden')) {
+      if (e.key === 'ArrowLeft') { activePhotoIdx -= 1; renderMemorySlide(); }
+      if (e.key === 'ArrowRight') { activePhotoIdx += 1; renderMemorySlide(); }
+    }
+  });
 
   function showAlumni() {
     const q = search.value.trim().toLowerCase();
     currentList = alumni.filter(p => (!group.value || (p.group || '').trim() === group.value) &&
-      [p.name, p.group, p.roll, p.institution, p.subject, p.city, p.blood, p.update].join(' ').toLowerCase().includes(q));
+      [p.name, p.group, p.roll, p.institution, p.subject, p.address, p.blood, p.update].join(' ').toLowerCase().includes(q));
     document.getElementById('count').textContent = currentList.length ? '' : 'No match. Try another name.';
     peopleEl.innerHTML = currentList.map((p, idx) => {
       const name = (p.name || '').trim();
@@ -344,10 +493,10 @@
       const roll = (p.roll || '').trim();
       const institution = (p.institution || '').trim();
       const subject = (p.subject || '').trim();
-      const city = (p.city || '').trim();
+      const address = (p.address || '').trim();
       const blood = (p.blood || '').trim();
       const initials = name.split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
-      const instLine = [subject, institution, city].filter(Boolean).join(', ');
+      const instLine = [subject, institution, address].filter(Boolean).join(', ');
       const lines = [
         instLine ? esc(instLine) : '',
         blood ? `Blood group: ${esc(blood)}` : '',
