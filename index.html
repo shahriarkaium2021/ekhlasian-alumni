@@ -111,7 +111,11 @@
     <div class="mt-10 mb-4 flex flex-col sm:flex-row gap-3">
       <input id="search" type="search" aria-label="Search alumni" placeholder="Search name, institution, subject, address, blood group, roll" class="flex-1 rounded-lg border border-blue-200 bg-white px-4 py-3">
       <select id="group" aria-label="Filter by group" class="rounded-lg border border-blue-200 bg-white px-4 py-3">
-        <option value="">All groups</option><option>Science</option><option>Business Studies</option><option>Humanities</option>
+        <option value="">All groups</option>
+        <option>Science</option>
+        <option>Business Studies</option>
+        <option>Humanities</option>
+        <option>Arts</option>
       </select>
     </div>
     <p id="count" class="mb-4 text-sm text-slate-600" aria-live="polite"></p>
@@ -401,22 +405,16 @@
     { name:"MD ASHRAFUL LIMON", group:"Business Studies", roll:"164", institution:"East West japanese language school", subject:"", address:"Japan", blood:"A+", phone:"", update:"", facebook:"", email:"", photo:"" },
     { name:"Rubaiya Tanjin oishi", group:"Science", roll:"062", institution:"Southeast University", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
     { name:"Nayeem Islam", group:"Business Studies", roll:"148", institution:"Dania university", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
-    { name:"Nusrat Jahan Sanjida", group:"Science", roll:"026", institution:"Green university of Bangladesh", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" }
-    { name:"Md.Adnan Sami", group:"Business Studies", roll:"018", institution:"Presidency University ", subject:"", address:"Dhaka", blood:"B+", phone:"01516532151", update:"", facebook:"https://www.facebook.com/share/1536UMsQSrd/?mibextid=wwXIfr", email:"as29981517@gmail.com", photo:"" },
-    { name:"Shawon Mir ", group:"Business Studies", roll:"009", institution:"Self Educated", subject:"", address:"Dhaka", blood:"A+", phone:"01975556798", update:"", facebook:"https://www.facebook.com/share/1JeWH7aJh7/", email:"shawonmir2006@gmail.com", photo:"" },
-    { name:"Sanjida", group:"Science", roll:"003", institution:"Pabna University of science and technology ", subject:"Architecture ", address:"Pabna", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Nusrat Jahan Sanjida", group:"Science", roll:"026", institution:"Green university of Bangladesh", subject:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
+    { name:"Md.Adnan Sami", group:"Business Studies", roll:"018", institution:"Presidency University", subject:"", address:"Dhaka", blood:"B+", phone:"01516532151", update:"", facebook:"https://www.facebook.com/share/1536UMsQSrd/?mibextid=wwXIfr", email:"as29981517@gmail.com", photo:"" },
+    { name:"Shawon Mir", group:"Business Studies", roll:"009", institution:"Self Educated", subject:"", address:"Dhaka", blood:"A+", phone:"01975556798", update:"", facebook:"https://www.facebook.com/share/1JeWH7aJh7/", email:"shawonmir2006@gmail.com", photo:"" },
+    { name:"Sanjida", group:"Science", roll:"003", institution:"Pabna University of science and technology", subject:"Architecture", address:"Pabna", blood:"B+", phone:"", update:"", facebook:"", email:"", photo:"" },
     { name:"Md Arafat Prodhan Siyam", group:"Science", roll:"014", institution:"Tokyo University of Technology", subject:"", address:"Japan", blood:"B+", phone:"01726017651", update:"", facebook:"", email:"", photo:"" },
-    { name:"IMAM MEHEDI HASAN ", group:"Business Studies", roll:"142", institution:"Government Murapara College", subject:"", address:"Narayanganj", blood:"O+", phone:"01736866954", update:"", facebook:"", email:"", photo:"" },
-    { name:"Jannat Neyem Luban", group:"Arts", roll:"217", institution:"", subject:"Green University of Bangladesh", address:"Dhaka", blood:"B+", phone:"01954396562", update:"", facebook:"", email:"", photo:"" },
-    { name:"Minhazul Islam Ayon ", group:"Business Studies", roll:"222", institution:" ", subject:"", address:"", blood:"B+", phone:"01707380018", update:"", facebook:"", email:"", photo:"" },
-    { name:"Jannatul Ferdous Munni", group:"Science", roll:"025", institution:"Dhaka International University ", subject:"", address:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" },
-
-
-
-
-    
+    { name:"IMAM MEHEDI HASAN", group:"Business Studies", roll:"142", institution:"Government Murapara College", subject:"", address:"Narayanganj", blood:"O+", phone:"01736866954", update:"", facebook:"", email:"", photo:"" },
+    { name:"Jannat Neyem Luban", group:"Arts", roll:"217", institution:"Green University of Bangladesh", subject:"", address:"Dhaka", blood:"B+", phone:"01954396562", update:"", facebook:"", email:"", photo:"" },
+    { name:"Minhazul Islam Ayon", group:"Business Studies", roll:"222", institution:"", subject:"", address:"", blood:"B+", phone:"01707380018", update:"", facebook:"", email:"", photo:"" },
+    { name:"Jannatul Ferdous Munni", group:"Science", roll:"025", institution:"Dhaka International University", subject:"", address:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"", photo:"" }
   ];
-
 
   const search = document.getElementById('search');
   const group = document.getElementById('group');
@@ -502,7 +500,7 @@
       [p.name, p.group, p.roll, p.institution, p.subject, p.address, p.blood, p.update].join(' ').toLowerCase().includes(q));
     document.getElementById('count').textContent = currentList.length ? '' : 'No match. Try another name.';
 
-      const parseRoll = r => {
+    const parseRoll = r => {
       const digits = String(r || '').replace(/\D/g, '');
       return digits ? Number(digits) : Number.MAX_SAFE_INTEGER;
     };
@@ -512,7 +510,7 @@
       if (diff !== 0) return diff;
       return String(a.name || '').localeCompare(String(b.name || ''));
     });
-    
+
     peopleEl.innerHTML = currentList.map((p, idx) => {
       const name = (p.name || '').trim();
       const grp = (p.group || '').trim();
@@ -575,3 +573,4 @@
 </script>
 </body>
 </html>
+
