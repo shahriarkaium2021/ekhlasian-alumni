@@ -471,7 +471,7 @@
     }
   });
 
-  function showAlumni() {
+    function showAlumni() {
     const q = search.value.trim().toLowerCase();
     currentList = alumni.filter(p => (!group.value || (p.group || '').trim() === group.value) &&
       [p.name, p.group, p.roll, p.institution, p.subject, p.address, p.blood, p.update].join(' ').toLowerCase().includes(q));
@@ -514,6 +514,19 @@
     }).join('');
   }
 
+  function updateInstitutionStat() {
+    const el = document.getElementById('institutionCount');
+    if (!el || !Array.isArray(alumni)) return;
+
+    const uniqueInstitutions = new Set(
+      alumni
+        .map(p => String(p.institution || '').trim().replace(/\s+/g, ' ').toLowerCase())
+        .filter(Boolean)
+    );
+
+    el.textContent = `${uniqueInstitutions.size}+`;
+  }
+
   peopleEl.addEventListener('click', e => {
     const btn = e.target.closest('button[data-idx]');
     if (!btn) return;
@@ -523,7 +536,8 @@
   search.addEventListener('input', showAlumni);
   group.addEventListener('change', showAlumni);
   showAlumni();
-
+  updateInstitutionStat();
+  
   // ===== PAGES =====
   const pages = document.querySelectorAll('[data-page]');
   function showPage() {
