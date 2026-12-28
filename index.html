@@ -535,7 +535,7 @@
     if (!el || !Array.isArray(alumni)) return;
 
     const total = alumni.filter(p => String(p.name || '').trim()).length;
-    el.textContent = `${total}`;
+    el.textContent = `${total}+`;
   }
 
   peopleEl.addEventListener('click', e => {
