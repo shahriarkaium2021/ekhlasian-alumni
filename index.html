@@ -78,7 +78,7 @@
 <section data-page="home" aria-label="Batch highlights" class="bg-blue-100">
   <dl class="wrap py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
     <div><dt class="text-3xl font-extrabold">SSC '22</dt><dd class="font-medium">Our batch</dd></div>
-    <div><dt class="text-3xl font-extrabold">100+</dt><dd class="font-medium">Friends</dd></div>
+    <div><dt id="alumniCount" class="text-3xl font-extrabold">0</dt><dd class="font-medium">Alumni</dd></div> 
     <div><dt id="institutionCount" class="text-3xl font-extrabold">0+</dt><dd class="font-medium">Institutions</dd></div>
     <div><dt class="text-3xl font-extrabold">∞</dt><dd class="font-medium">Lifelong bond</dd></div>
   </dl>
@@ -531,6 +531,14 @@
     el.textContent = `${uniqueInstitutions.size}+`;
   }
 
+  function updateAlumniStat() {
+    const el = document.getElementById('alumniCount');
+    if (!el || !Array.isArray(alumni)) return;
+
+    const total = alumni.filter(p => String(p.name || '').trim()).length;
+    el.textContent = `${total}`;
+  }
+
   peopleEl.addEventListener('click', e => {
     const btn = e.target.closest('button[data-idx]');
     if (!btn) return;
@@ -541,6 +549,10 @@
   group.addEventListener('change', showAlumni);
   showAlumni();
   updateInstitutionStat();
+  updateAlumniStat();
+
+
+  
   
   // ===== PAGES =====
   const pages = document.querySelectorAll('[data-page]');
