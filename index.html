@@ -478,7 +478,7 @@
     
   ];
 
-  const search = document.getElementById('search');
+    const search = document.getElementById('search');
   const group = document.getElementById('group');
   const peopleEl = document.getElementById('people');
   const modal = document.getElementById('alumniModal');
@@ -494,12 +494,22 @@
 
   const isSafeHttpUrl = url => /^https?:\/\//i.test(String(url || '').trim());
 
+  const groupRank = g => {
+    const key = String(g || '').trim().toLowerCase();
+    if (key === 'science') return 0;
+    if (key === 'business studies' || key === 'business') return 1;
+    if (key === 'humanities') return 2;
+    return 3;
+  };
+
   function openAlumniModal(p) {
+    if (!p) return;
     const name = (p.name || '').trim();
     const grp = (p.group || '').trim();
     const roll = (p.roll || '').trim();
     const institution = (p.institution || '').trim();
     const subject = (p.subject || '').trim();
+    const college = (p.college || '').trim();
     const address = (p.address || '').trim();
     const blood = (p.blood || '').trim();
     const phone = (p.phone || '').trim();
@@ -518,6 +528,7 @@
     const rows = [
       institution ? `<p><strong class="text-ink">Institution:</strong> ${esc(institution)}</p>` : '',
       subject ? `<p><strong class="text-ink">Subject:</strong> ${esc(subject)}</p>` : '',
+      college ? `<p><strong class="text-ink">College:</strong> ${esc(college)}</p>` : '',
       address ? `<p><strong class="text-ink">Address:</strong> ${esc(address)}</p>` : '',
       blood ? `<p><strong class="text-ink">Blood Group:</strong> ${esc(blood)}</p>` : '',
       phone ? `<p><strong class="text-ink">Contact:</strong> <a href="tel:${esc(phoneHref || phone)}" class="text-accent hover:underline">${esc(phone)}</a></p>` : '',
@@ -549,17 +560,27 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       hideModal();
-      hideMemoryModal();
-    } else if (!memoryModal.classList.contains('hidden')) {
+      if (typeof hideMemoryModal === 'function') hideMemoryModal();
+    } else if (typeof memoryModal !== 'undefined' && !memoryModal.classList.contains('hidden')) {
       if (e.key === 'ArrowLeft') { activePhotoIdx -= 1; renderMemorySlide(); }
       if (e.key === 'ArrowRight') { activePhotoIdx += 1; renderMemorySlide(); }
     }
   });
 
-    function showAlumni() {
+  function showAlumni() {
     const q = search.value.trim().toLowerCase();
-    currentList = alumni.filter(p => (!group.value || (p.group || '').trim() === group.value) &&
-      [p.name, p.group, p.roll, p.institution, p.subject, p.address, p.blood, p.update].join(' ').toLowerCase().includes(q));
+    const selectedGroup = group.value.trim().toLowerCase();
+
+    currentList = alumni.filter(p => {
+      const grpLower = String(p.group || '').trim().toLowerCase();
+      const groupMatch = !selectedGroup || grpLower === selectedGroup;
+      const hay = [
+        p.name, p.group, p.roll, p.institution,
+        p.subject, p.college, p.address, p.blood, p.update
+      ].join(' ').toLowerCase();
+      return groupMatch && hay.includes(q);
+    });
+
     document.getElementById('count').textContent = currentList.length ? '' : 'No match. Try another name.';
 
     const parseRoll = r => {
@@ -568,6 +589,8 @@
     };
 
     currentList.sort((a, b) => {
+      const gDiff = groupRank(a.group) - groupRank(b.group);
+      if (gDiff !== 0) return gDiff;
       const diff = parseRoll(a.roll) - parseRoll(b.roll);
       if (diff !== 0) return diff;
       return String(a.name || '').localeCompare(String(b.name || ''));
@@ -579,19 +602,22 @@
       const roll = (p.roll || '').trim();
       const institution = (p.institution || '').trim();
       const subject = (p.subject || '').trim();
+      const college = (p.college || '').trim();
       const address = (p.address || '').trim();
       const blood = (p.blood || '').trim();
       const initials = name.split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
+
       const instLine = [subject, institution, address].filter(Boolean).join(', ');
       const lines = [
         instLine ? esc(instLine) : '',
+        college ? `College: ${esc(college)}` : '',
         blood ? `Blood group: ${esc(blood)}` : '',
         esc(formatRollBadge(grp, roll))
       ].filter(Boolean);
 
       return `
       <article class="rounded-xl bg-white shadow-sm border-t-4 border-accent p-5">
-        ${p.photo ? `<img src="${esc(p.photo)}" alt="" class="w-16 h-16 rounded-full object-cover">`
+        ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(name)}" class="w-16 h-16 rounded-full object-cover">`
           : `<div class="w-16 h-16 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">${esc(initials)}</div>`}
         <h3 class="mt-4 font-semibold"><button type="button" data-idx="${idx}" class="text-left hover:text-accent hover:underline focus:outline-none">${esc(name)}</button></h3>
         <p class="mt-1 text-sm text-slate-600">${lines.join('<br>')}</p>
@@ -632,8 +658,6 @@
   updateInstitutionStat();
   updateAlumniStat();
 
-
-  
   
   // ===== PAGES =====
   const pages = document.querySelectorAll('[data-page]');
