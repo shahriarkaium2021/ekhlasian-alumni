@@ -528,10 +528,9 @@
       const blood = (p.blood || '').trim();
       const initials = name.split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
 
-      const instLine = [subject, institution, address].filter(Boolean).join(', ');
+            const instLine = [subject, institution, address].filter(Boolean).join(', ');
       const lines = [
         instLine ? esc(instLine) : '',
-        college ? `College: ${esc(college)}` : '',
         blood ? `Blood group: ${esc(blood)}` : '',
         esc(formatRollBadge(grp, roll))
       ].filter(Boolean);
