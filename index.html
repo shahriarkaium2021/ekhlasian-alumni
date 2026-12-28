@@ -198,7 +198,7 @@
         <h3 id="memoryModalTitle" class="text-lg font-bold text-ink"></h3>
         <p id="memoryCounter" class="text-xs text-slate-500"></p>
       </div>
-         <button id="closeMemoryModal" class="rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label="Close album">✕</button>
+      <button id="closeMemoryModal" class="rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label="Close album">✕</button>
     </div>
 
     <div class="relative mt-4 overflow-hidden rounded-xl bg-slate-900 aspect-[16/10] flex items-center justify-center">
@@ -310,119 +310,6 @@
     `).join('');
   }
 
-  function openAlumniModal(p) {
-    if (!p) return;
-    const name = (p.name || '').trim();
-    const grp = (p.group || '').trim();
-    const roll = (p.roll || '').trim();
-    const institution = (p.institution || '').trim();
-    const subject = (p.subject || '').trim();
-    const college = (p.college || '').trim();
-    const address = (p.address || '').trim();
-    const blood = (p.blood || '').trim();
-    const phone = (p.phone || '').trim();
-    const update = (p.update || '').trim();
-    const facebook = (p.facebook || '').trim();
-    const email = (p.email || '').trim();
-    const initials = name.split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
-
-    const avatarHtml = p.photo
-      ? `<img src="${esc(p.photo)}" alt="${esc(name)}" class="w-24 h-24 rounded-full object-cover border-4 border-blue-50 shadow-sm">`
-      : `<div class="w-24 h-24 rounded-full bg-blue-100 text-accent grid place-items-center text-2xl font-extrabold">${esc(initials)}</div>`;
-
-    const badgeText = formatRollBadge(grp, roll);
-    const phoneHref = phone.replace(/[^+\d]/g, '');
-
-    const rows = [
-      institution ? `<p><strong class="text-ink">Institution:</strong> ${esc(institution)}</p>` : '',
-      subject ? `<p><strong class="text-ink">Subject:</strong> ${esc(subject)}</p>` : '',
-      college ? `<p><strong class="text-ink">College:</strong> ${esc(college)}</p>` : '',
-      address ? `<p><strong class="text-ink">Address:</strong> ${esc(address)}</p>` : '',
-      blood ? `<p><strong class="text-ink">Blood Group:</strong> ${esc(blood)}</p>` : '',
-      phone ? `<p><strong class="text-ink">Contact:</strong> <a href="tel:${esc(phoneHref || phone)}" class="text-accent hover:underline">${esc(phone)}</a></p>` : '',
-      update ? `<p><strong class="text-ink">Current Update:</strong> ${esc(update)}</p>` : '',
-      facebook ? `<p><strong class="text-ink">Facebook:</strong> ${isSafeHttpUrl(facebook) ? `<a href="${esc(facebook)}" target="_blank" rel="noopener" class="text-accent hover:underline">Open Profile</a>` : esc(facebook)}</p>` : '',
-      email ? `<p><strong class="text-ink">Email:</strong> <a href="mailto:${esc(email)}" class="text-accent hover:underline">${esc(email)}</a></p>` : ''
-    ].filter(Boolean).join('');
-
-    modalContent.innerHTML = `
-      ${avatarHtml}
-      <h3 id="modalTitle" class="mt-4 text-xl font-bold text-ink">${esc(name)}</h3>
-      <p class="mt-1 text-sm font-semibold text-accent">${esc(badgeText)}</p>
-      ${rows ? `<div class="mt-5 w-full space-y-2 border-t border-slate-100 pt-4 text-left text-sm text-slate-700">${rows}</div>`
-        : `<p class="mt-4 text-sm text-slate-500">No extra details added yet.</p>`}
-    `;
-
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  }
-
-  const groupRank = g => {
-    const key = String(g || '').trim().toLowerCase();
-    if (key === 'science') return 0;
-    if (key === 'business studies' || key === 'business') return 1;
-    if (key === 'humanities') return 2;
-    return 3;
-  };
-
-  function showAlumni() {
-    if (!Array.isArray(alumni)) return;
-    const q = (search?.value || '').trim().toLowerCase();
-    const gVal = (group?.value || '').trim().toLowerCase();
-
-    currentList = alumni.filter(p => {
-      const grpOk = !gVal || String(p.group || '').trim().toLowerCase() === gVal;
-      const hay = [p.name, p.group, p.roll, p.institution, p.subject, p.college, p.address, p.blood, p.update]
-        .join(' ').toLowerCase();
-      return grpOk && hay.includes(q);
-    });
-
-    const countEl = document.getElementById('count');
-    if (countEl) countEl.textContent = currentList.length ? '' : 'No match. Try another name.';
-
-    const parseRoll = r => {
-      const digits = String(r || '').replace(/\D/g, '');
-      return digits ? Number(digits) : Number.MAX_SAFE_INTEGER;
-    };
-
-    currentList.sort((a, b) => {
-      const gDiff = groupRank(a.group) - groupRank(b.group);
-      if (gDiff !== 0) return gDiff;
-      const diff = parseRoll(a.roll) - parseRoll(b.roll);
-      if (diff !== 0) return diff;
-      return String(a.name || '').localeCompare(String(b.name || ''));
-    });
-
-    if (peopleEl) {
-      peopleEl.innerHTML = currentList.map((p, idx) => {
-        const name = (p.name || '').trim();
-        const grp = (p.group || '').trim();
-        const roll = (p.roll || '').trim();
-        const institution = (p.institution || '').trim();
-        const subject = (p.subject || '').trim();
-        const college = (p.college || '').trim();
-        const address = (p.address || '').trim();
-        const blood = (p.blood || '').trim();
-        const initials = name.split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
-        const instLine = [subject, institution, address].filter(Boolean).join(', ');
-        const lines = [
-          instLine ? esc(instLine) : '',
-          college ? `College: ${esc(college)}` : '',
-          blood ? `Blood group: ${esc(blood)}` : '',
-          esc(formatRollBadge(grp, roll))
-        ].filter(Boolean);
-
-        return `
-        <article class="rounded-xl bg-white shadow-sm border-t-4 border-accent p-5">
-          ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(name)}" class="w-16 h-16 rounded-full object-cover">`
-            : `<div class="w-16 h-16 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">${esc(initials)}</div>`}
-          <h3 class="mt-4 font-semibold"><button type="button" data-idx="${idx}" class="text-left hover:text-accent hover:underline focus:outline-none">${esc(name)}</button></h3>
-          <p class="mt-1 text-sm text-slate-600">${lines.join('<br>')}</p>
-        </article>`;
-      }).join('');
-    }
-  }
-
   function openMemoryAlbum(idx) {
     activeAlbumIdx = idx;
     activePhotoIdx = 0;
@@ -441,7 +328,6 @@
     if (!card) return;
     openMemoryAlbum(Number(card.dataset.albumIdx));
   });
-
   galleryEl?.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const card = e.target.closest('[data-album-idx]');
@@ -449,7 +335,6 @@
     e.preventDefault();
     openMemoryAlbum(Number(card.dataset.albumIdx));
   });
-
   prevMemoryBtn?.addEventListener('click', () => { activePhotoIdx -= 1; renderMemorySlide(); });
   nextMemoryBtn?.addEventListener('click', () => { activePhotoIdx += 1; renderMemorySlide(); });
   memoryThumbs?.addEventListener('click', e => {
@@ -461,9 +346,8 @@
   closeMemoryModal?.addEventListener('click', hideMemoryModal);
   memoryModal?.addEventListener('click', e => { if (e.target === memoryModal) hideMemoryModal(); });
 
-
   // ===== ALUMNI DETAILS =====
-  // Fields: name, group, roll (Class 10 roll), institution, subject, address, blood, phone, update, facebook, email, photo
+  // Fields: name, group, roll (Class 10 roll), institution, subject, college, address, blood, phone, update, facebook, email, photo
   const alumni = [
     { name:"Md Shariar Kaium", group:"Science", roll:"004", institution:"SUST", subject:"EEE", college:"Govt. Science College", address:"Sylhet", blood:"A+", phone:"01792282862", update:"", facebook:"", email:"shahriarkaium2021@gmail.com", photo:"avatars/shariar.jpeg" },
     { name:"Mueez Ahmed Arnob", group:"Science", roll:"016", institution:"Sher-E-Bangla Medical College", subject:"MBBS", college:"Government Science College(GSC),Tejgaon, Dhaka", address:"Barishal", blood:"O+", phone:"01786792502", update:"", facebook:"https://web.facebook.com/mueez.ahmed.arnob", email:"mueezahmedarnob@gmail.com", photo:"" },
@@ -512,14 +396,12 @@
     { name:"Minhazul Islam Ayon", group:"Business Studies", roll:"222", institution:"", subject:"", college:"", address:"", blood:"B+", phone:"01707380018", update:"", facebook:"", email:"", photo:"" },
     { name:"Ashikur Rahman Anan ", group:"Business Studies", roll:"073", institution:"Dhaka College", subject:"Accounting", college:"", address:"Dhaka", blood:"B+", phone:"01915736940", update:"", facebook:"", email:"ashikuranan@gmail.com", photo:"" },
     { name:"Raisul Islam Tamim", group:"Business Studies", roll:"010", institution:"Tejgaon collage", subject:"Marketing", college:"", address:"Dhaka", blood:"A+", phone:"01775292338", update:"", facebook:"https://www.facebook.com/raisulislam.tamim.7", email:"aisulislamtamim3@gamil.com", photo:"" },
-    { name:"Tabassum Akter Nabila", group:"Business", roll:"152", institution:"Dhaka Mohanogor Mohila College, Dhaka", subject:"Accounting", college:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"https://www.facebook.com/share/1FJ9KqXexC/", email:"tabassum.nabila1112@gmail.com", photo:"" },
+    { name:"Tabassum Akter Nabila", group:"Business Studies", roll:"152", institution:"Dhaka Mohanogor Mohila College, Dhaka", subject:"Accounting", college:"", address:"Dhaka", blood:"B+", phone:"", update:"", facebook:"https://www.facebook.com/share/1FJ9KqXexC/", email:"tabassum.nabila1112@gmail.com", photo:"" },
 
     { name:"Jannat Neyem Luban", group:"Humanities", roll:"217", institution:"Green University of Bangladesh", subject:"", college:"", address:"Dhaka", blood:"B+", phone:"01954396562", update:"", facebook:"", email:"", photo:"" },
     { name:"Fariya Chowdhury Ela", group:"Humanities", roll:"089", institution:"Dhaka Mohanogor Mohila College, Dhaka", subject:"B.A. in Englsh Language & Literature", college:"", address:"Dhaka", blood:"O+", phone:"", update:"", facebook:"https://www.facebook.com/share/1A9DAcYq6d/", email:"elafariyachowdhury@gmail.com", photo:"" },
     { name:"Maria Akter Meghla", group:"Humanities", roll:"126", institution:"", subject:"", college:"", address:"Dhaka", blood:"O+", phone:"", update:"", facebook:"", email:"mariaaktermeghla445@gmail.com", photo:"" },
-    { name:"Maria Akter Eshita ", group:"Humanities", roll:"128", institution:"", subject:"EEE", college:"", address:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"eshitamariaaktar@gmail.com", photo:"" },
-
-    
+    { name:"Maria Akter Eshita ", group:"Humanities", roll:"128", institution:"", subject:"EEE", college:"", address:"Dhaka", blood:"A+", phone:"", update:"", facebook:"", email:"eshitamariaaktar@gmail.com", photo:"" }
   ];
 
   const search = document.getElementById('search');
@@ -530,21 +412,6 @@
   const closeModal = document.getElementById('closeModal');
   let currentList = [];
 
-  const formatRollBadge = (grp, roll) => {
-    const cleanRoll = String(roll || '').trim();
-    const rollCode = cleanRoll ? `2022${cleanRoll}` : '2022***';
-    return grp ? `${grp} · ${rollCode}` : rollCode;
-  };
-
-  const isSafeHttpUrl = url => /^https?:\/\//i.test(String(url || '').trim());
-
-  const groupRank = g => {
-    const key = String(g || '').trim().toLowerCase();
-    if (key === 'science') return 0;
-    if (key === 'business studies' || key === 'business') return 1;
-    if (key === 'humanities') return 2;
-    return 3;
-  };
   const groupRank = g => {
     const key = String(g || '').trim().toLowerCase();
     if (key === 'science') return 0;
@@ -554,7 +421,7 @@
   };
 
   function openAlumniModal(p) {
-    if (!p) return;
+    if (!p || !modal || !modalContent) return;
     const name = (p.name || '').trim();
     const grp = (p.group || '').trim();
     const roll = (p.roll || '').trim();
@@ -601,6 +468,7 @@
   }
 
   function hideModal() {
+    if (!modal) return;
     modal.classList.add('hidden');
     modal.classList.remove('flex');
   }
@@ -611,14 +479,15 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       hideModal();
-      if (typeof hideMemoryModal === 'function') hideMemoryModal();
-    } else if (typeof memoryModal !== 'undefined' && memoryModal && !memoryModal.classList.contains('hidden')) {
+      hideMemoryModal();
+    } else if (memoryModal && !memoryModal.classList.contains('hidden')) {
       if (e.key === 'ArrowLeft') { activePhotoIdx -= 1; renderMemorySlide(); }
       if (e.key === 'ArrowRight') { activePhotoIdx += 1; renderMemorySlide(); }
     }
   });
 
   function showAlumni() {
+    if (!search || !group || !peopleEl || !Array.isArray(alumni)) return;
     const q = search.value.trim().toLowerCase();
     const selectedGroup = group.value.trim().toLowerCase();
 
