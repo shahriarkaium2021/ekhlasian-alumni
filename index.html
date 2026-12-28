@@ -72,13 +72,15 @@
         <a class="btn accent" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeTHu03J120gIUriPX8M5N-Q4xoAmYeATXu40HR2bGFHYZP0g/viewform?usp=dialog">Register Your Info</a>
         <a class="btn border border-blue-300 bg-white/70 hover:bg-white" href="#memories">Explore Memories</a>
       </div>
-</section> 
+    </div>
+  </div>
+</section>
 
 <!-- ========== QUICK STATS ========== -->
 <section data-page="home" aria-label="Batch highlights" class="bg-blue-100">
   <dl class="wrap py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
     <div><dt class="text-3xl font-extrabold">SSC '22</dt><dd class="font-medium">Our batch</dd></div>
-    <div><dt id="alumniCount" class="text-3xl font-extrabold">0</dt><dd class="font-medium">Alumni</dd></div> 
+    <div><dt id="alumniCount" class="text-3xl font-extrabold">0+</dt><dd class="font-medium">Alumni</dd></div>
     <div><dt id="institutionCount" class="text-3xl font-extrabold">0+</dt><dd class="font-medium">Institutions</dd></div>
     <div><dt class="text-3xl font-extrabold">∞</dt><dd class="font-medium">Lifelong bond</dd></div>
   </dl>
@@ -96,6 +98,7 @@
     <li class="py-5"><h3 class="font-semibold text-lg">Meet again</h3><p class="text-slate-600">Turn casual "kobe adda hobe?" plans into real reunions and Iftar mahfils.</p></li>
   </ul>
 </section>
+
 <!-- ========== ALUMNI DIRECTORY ========== -->
 <section id="directory" data-page="directory" class="relative bg-[#EFF6FF] text-ink">
   <div class="wrap py-12 md:py-16">
@@ -109,12 +112,12 @@
     </div>
 
     <div class="mt-8 mb-4 flex flex-col sm:flex-row gap-3">
-      <input id="search" type="search" aria-label="Search alumni" placeholder="Search name, institution, subject, address, blood group, roll" class="flex-1 rounded-lg border border-blue-200 bg-white px-4 py-3">
+      <input id="search" type="search" aria-label="Search alumni" placeholder="Search name, institution, subject, college, address, blood group, roll" class="flex-1 rounded-lg border border-blue-200 bg-white px-4 py-3">
       <select id="group" aria-label="Filter by group" class="rounded-lg border border-blue-200 bg-white px-4 py-3">
         <option value="">All groups</option>
-        <option>Science</option>
-        <option>Business Studies</option>
-        <option>Humanities</option>
+        <option value="Science">Science</option>
+        <option value="Business Studies">Business Studies</option>
+        <option value="Humanities">Humanities</option>
       </select>
     </div>
     <p id="count" class="mb-4 text-sm text-slate-600" aria-live="polite"></p>
@@ -122,7 +125,6 @@
   </div>
 </section>
 
-      
 <!-- ========== GALLERY ========== -->
 <section id="memories" data-page="memories" class="wrap py-20">
   <h2 class="h2">Memories we keep</h2>
@@ -138,14 +140,14 @@
     <article class="flex flex-col rounded-xl bg-white border border-slate-200 p-6 hover:border-accent hover:shadow-lg transition">
       <time datetime="2027-02-26" class="text-2xl font-extrabold">To be announced</time>
       <h3 class="mt-3 font-semibold text-lg">Iftar Mahfil'27</h3>
-      <p class="mt-1 mb-5 text-slate-600">Venue: To be announced </p>
-      <a class="btn accent mt-auto text-center" target="_blank" rel="noopener" href="">RSVP</a>
+      <p class="mt-1 mb-5 text-slate-600">Venue: To be announced</p>
+      <a class="btn accent mt-auto text-center" href="#contact">RSVP</a>
     </article>
     <article class="flex flex-col rounded-xl bg-white border border-slate-200 p-6 hover:border-accent hover:shadow-lg transition">
       <time datetime="2027-03-12" class="text-2xl font-extrabold">To be announced</time>
       <h3 class="mt-3 font-semibold text-lg">Reunion</h3>
       <p class="mt-1 mb-5 text-slate-600">Venue: To be announced</p>
-      <a class="btn accent mt-auto text-center" target="_blank" rel="noopener" href="">RSVP</a>
+      <a class="btn accent mt-auto text-center" href="#contact">RSVP</a>
     </article>
   </div>
 </section>
@@ -196,7 +198,7 @@
         <h3 id="memoryModalTitle" class="text-lg font-bold text-ink"></h3>
         <p id="memoryCounter" class="text-xs text-slate-500"></p>
       </div>
-      <button id="closeMemoryModal" class="rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label="Close album">✕</button>
+         <button id="closeMemoryModal" class="rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label="Close album">✕</button>
     </div>
 
     <div class="relative mt-4 overflow-hidden rounded-xl bg-slate-900 aspect-[16/10] flex items-center justify-center">
@@ -228,10 +230,16 @@
         ['memories/pic2.jpeg', 'Back-benchers & brotherhood'],
         ['memories/pic5.jpeg', 'After-bell hangouts']
       ]
-    },
+    }
   ];
 
   const esc = t => String(t || '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const isSafeHttpUrl = url => /^https?:\/\//i.test(String(url || '').trim());
+  const formatRollBadge = (grp, roll) => {
+    const cleanRoll = String(roll || '').trim();
+    const rollCode = cleanRoll ? `2022${cleanRoll}` : '2022***';
+    return grp ? `${grp} · ${rollCode}` : rollCode;
+  };
 
   const getPhotoSrc = src => {
     const val = String(src || '').trim();
@@ -252,17 +260,19 @@
   };
 
   const galleryEl = document.getElementById('gallery');
-  galleryEl.innerHTML = albums.map((album, idx) => {
-    const count = Array.isArray(album.items) ? album.items.length : 1;
-    return `
-    <figure data-album-idx="${idx}" tabindex="0" role="button" class="group relative overflow-hidden rounded-xl bg-blue-100 aspect-[4/3] cursor-pointer">
-      <img src="${esc(getPhotoSrc(album.cover))}" alt="${esc(album.title)}" loading="lazy"
-        class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
-        onerror="swapExt(this)">
-      <span class="absolute top-3 right-3 rounded-full bg-slate-900/75 px-2.5 py-1 text-xs font-semibold text-white">${count} photos</span>
-      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${esc(album.title)}</figcaption>
-    </figure>`;
-  }).join('');
+  if (galleryEl) {
+    galleryEl.innerHTML = albums.map((album, idx) => {
+      const count = Array.isArray(album.items) ? album.items.length : 1;
+      return `
+      <figure data-album-idx="${idx}" tabindex="0" role="button" class="group relative overflow-hidden rounded-xl bg-blue-100 aspect-[4/3] cursor-pointer">
+        <img src="${esc(getPhotoSrc(album.cover))}" alt="${esc(album.title)}" loading="lazy"
+          class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+          onerror="swapExt(this)">
+        <span class="absolute top-3 right-3 rounded-full bg-slate-900/75 px-2.5 py-1 text-xs font-semibold text-white">${count} photos</span>
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/85 to-transparent text-ink font-semibold p-4 pt-10">${esc(album.title)}</figcaption>
+      </figure>`;
+    }).join('');
+  }
 
   // Memory Album Lightbox logic
   const memoryModal = document.getElementById('memoryModal');
@@ -278,7 +288,30 @@
   let activeAlbumIdx = 0;
   let activePhotoIdx = 0;
 
-    function openAlumniModal(p) {
+  function renderMemorySlide() {
+    const album = albums[activeAlbumIdx];
+    if (!album || !Array.isArray(album.items) || !album.items.length) return;
+    const len = album.items.length;
+    activePhotoIdx = ((activePhotoIdx % len) + len) % len;
+    const [src, note] = album.items[activePhotoIdx];
+
+    memoryModalTitle.textContent = album.title;
+    memoryCounter.textContent = `${activePhotoIdx + 1} / ${len}`;
+    memoryMainImg.dataset.triedAlt = '';
+    memoryMainImg.style.display = '';
+    memoryMainImg.src = getPhotoSrc(src);
+    memoryMainImg.alt = note || album.title;
+    memoryPhotoCaption.textContent = note || '';
+
+    memoryThumbs.innerHTML = album.items.map(([tSrc, tNote], i) => `
+      <button type="button" data-thumb-idx="${i}" class="shrink-0 w-16 h-12 rounded overflow-hidden border-2 ${i === activePhotoIdx ? 'border-accent' : 'border-transparent'}">
+        <img src="${esc(getPhotoSrc(tSrc))}" alt="${esc(tNote || '')}" class="w-full h-full object-cover" onerror="swapExt(this)">
+      </button>
+    `).join('');
+  }
+
+  function openAlumniModal(p) {
+    if (!p) return;
     const name = (p.name || '').trim();
     const grp = (p.group || '').trim();
     const roll = (p.roll || '').trim();
@@ -333,11 +366,19 @@
   };
 
   function showAlumni() {
-    const q = search.value.trim().toLowerCase();
-    currentList = alumni.filter(p => (!group.value || (p.group || '').trim() === group.value) &&
-      [p.name, p.group, p.roll, p.institution, p.subject, p.college, p.address, p.blood, p.update]
-        .join(' ').toLowerCase().includes(q));
-    document.getElementById('count').textContent = currentList.length ? '' : 'No match. Try another name.';
+    if (!Array.isArray(alumni)) return;
+    const q = (search?.value || '').trim().toLowerCase();
+    const gVal = (group?.value || '').trim().toLowerCase();
+
+    currentList = alumni.filter(p => {
+      const grpOk = !gVal || String(p.group || '').trim().toLowerCase() === gVal;
+      const hay = [p.name, p.group, p.roll, p.institution, p.subject, p.college, p.address, p.blood, p.update]
+        .join(' ').toLowerCase();
+      return grpOk && hay.includes(q);
+    });
+
+    const countEl = document.getElementById('count');
+    if (countEl) countEl.textContent = currentList.length ? '' : 'No match. Try another name.';
 
     const parseRoll = r => {
       const digits = String(r || '').replace(/\D/g, '');
@@ -352,54 +393,56 @@
       return String(a.name || '').localeCompare(String(b.name || ''));
     });
 
-    peopleEl.innerHTML = currentList.map((p, idx) => {
-      const name = (p.name || '').trim();
-      const grp = (p.group || '').trim();
-      const roll = (p.roll || '').trim();
-      const institution = (p.institution || '').trim();
-      const subject = (p.subject || '').trim();
-      const college = (p.college || '').trim();
-      const address = (p.address || '').trim();
-      const blood = (p.blood || '').trim();
-      const initials = name.split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
-      const instLine = [subject, college, institution, address].filter(Boolean).join(', ');
-      const lines = [
-        instLine ? esc(instLine) : '',
-        blood ? `Blood group: ${esc(blood)}` : '',
-        esc(formatRollBadge(grp, roll))
-      ].filter(Boolean);
+    if (peopleEl) {
+      peopleEl.innerHTML = currentList.map((p, idx) => {
+        const name = (p.name || '').trim();
+        const grp = (p.group || '').trim();
+        const roll = (p.roll || '').trim();
+        const institution = (p.institution || '').trim();
+        const subject = (p.subject || '').trim();
+        const college = (p.college || '').trim();
+        const address = (p.address || '').trim();
+        const blood = (p.blood || '').trim();
+        const initials = name.split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
+        const instLine = [subject, institution, address].filter(Boolean).join(', ');
+        const lines = [
+          instLine ? esc(instLine) : '',
+          college ? `College: ${esc(college)}` : '',
+          blood ? `Blood group: ${esc(blood)}` : '',
+          esc(formatRollBadge(grp, roll))
+        ].filter(Boolean);
 
-      return `
-      <article class="rounded-xl bg-white shadow-sm border-t-4 border-accent p-5">
-        ${p.photo ? `<img src="${esc(p.photo)}" alt="" class="w-16 h-16 rounded-full object-cover">`
-          : `<div class="w-16 h-16 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">${esc(initials)}</div>`}
-        <h3 class="mt-4 font-semibold"><button type="button" data-idx="${idx}" class="text-left hover:text-accent hover:underline focus:outline-none">${esc(name)}</button></h3>
-        <p class="mt-1 text-sm text-slate-600">${lines.join('<br>')}</p>
-      </article>`;
-    }).join('');
+        return `
+        <article class="rounded-xl bg-white shadow-sm border-t-4 border-accent p-5">
+          ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(name)}" class="w-16 h-16 rounded-full object-cover">`
+            : `<div class="w-16 h-16 rounded-full bg-blue-100 text-accent grid place-items-center font-extrabold">${esc(initials)}</div>`}
+          <h3 class="mt-4 font-semibold"><button type="button" data-idx="${idx}" class="text-left hover:text-accent hover:underline focus:outline-none">${esc(name)}</button></h3>
+          <p class="mt-1 text-sm text-slate-600">${lines.join('<br>')}</p>
+        </article>`;
+      }).join('');
+    }
   }
-  
 
   function openMemoryAlbum(idx) {
     activeAlbumIdx = idx;
     activePhotoIdx = 0;
     renderMemorySlide();
-    memoryModal.classList.remove('hidden');
-    memoryModal.classList.add('flex');
+    memoryModal?.classList.remove('hidden');
+    memoryModal?.classList.add('flex');
   }
 
   function hideMemoryModal() {
-    memoryModal.classList.add('hidden');
-    memoryModal.classList.remove('flex');
+    memoryModal?.classList.add('hidden');
+    memoryModal?.classList.remove('flex');
   }
 
-  galleryEl.addEventListener('click', e => {
+  galleryEl?.addEventListener('click', e => {
     const card = e.target.closest('[data-album-idx]');
     if (!card) return;
     openMemoryAlbum(Number(card.dataset.albumIdx));
   });
 
-  galleryEl.addEventListener('keydown', e => {
+  galleryEl?.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const card = e.target.closest('[data-album-idx]');
     if (!card) return;
@@ -407,16 +450,17 @@
     openMemoryAlbum(Number(card.dataset.albumIdx));
   });
 
-  prevMemoryBtn.addEventListener('click', () => { activePhotoIdx -= 1; renderMemorySlide(); });
-  nextMemoryBtn.addEventListener('click', () => { activePhotoIdx += 1; renderMemorySlide(); });
-  memoryThumbs.addEventListener('click', e => {
+  prevMemoryBtn?.addEventListener('click', () => { activePhotoIdx -= 1; renderMemorySlide(); });
+  nextMemoryBtn?.addEventListener('click', () => { activePhotoIdx += 1; renderMemorySlide(); });
+  memoryThumbs?.addEventListener('click', e => {
     const thumb = e.target.closest('[data-thumb-idx]');
     if (!thumb) return;
     activePhotoIdx = Number(thumb.dataset.thumbIdx);
     renderMemorySlide();
   });
-  closeMemoryModal.addEventListener('click', hideMemoryModal);
-  memoryModal.addEventListener('click', e => { if (e.target === memoryModal) hideMemoryModal(); });
+  closeMemoryModal?.addEventListener('click', hideMemoryModal);
+  memoryModal?.addEventListener('click', e => { if (e.target === memoryModal) hideMemoryModal(); });
+
 
   // ===== ALUMNI DETAILS =====
   // Fields: name, group, roll (Class 10 roll), institution, subject, address, blood, phone, update, facebook, email, photo
