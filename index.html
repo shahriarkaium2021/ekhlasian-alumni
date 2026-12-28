@@ -478,7 +478,7 @@
     
   ];
 
-    const search = document.getElementById('search');
+  const search = document.getElementById('search');
   const group = document.getElementById('group');
   const peopleEl = document.getElementById('people');
   const modal = document.getElementById('alumniModal');
@@ -494,6 +494,13 @@
 
   const isSafeHttpUrl = url => /^https?:\/\//i.test(String(url || '').trim());
 
+  const groupRank = g => {
+    const key = String(g || '').trim().toLowerCase();
+    if (key === 'science') return 0;
+    if (key === 'business studies' || key === 'business') return 1;
+    if (key === 'humanities') return 2;
+    return 3;
+  };
   const groupRank = g => {
     const key = String(g || '').trim().toLowerCase();
     if (key === 'science') return 0;
@@ -554,14 +561,14 @@
     modal.classList.remove('flex');
   }
 
-  closeModal.addEventListener('click', hideModal);
-  modal.addEventListener('click', e => { if (e.target === modal) hideModal(); });
+  closeModal?.addEventListener('click', hideModal);
+  modal?.addEventListener('click', e => { if (e.target === modal) hideModal(); });
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       hideModal();
       if (typeof hideMemoryModal === 'function') hideMemoryModal();
-    } else if (typeof memoryModal !== 'undefined' && !memoryModal.classList.contains('hidden')) {
+    } else if (typeof memoryModal !== 'undefined' && memoryModal && !memoryModal.classList.contains('hidden')) {
       if (e.key === 'ArrowLeft') { activePhotoIdx -= 1; renderMemorySlide(); }
       if (e.key === 'ArrowRight') { activePhotoIdx += 1; renderMemorySlide(); }
     }
@@ -581,7 +588,8 @@
       return groupMatch && hay.includes(q);
     });
 
-    document.getElementById('count').textContent = currentList.length ? '' : 'No match. Try another name.';
+    const countEl = document.getElementById('count');
+    if (countEl) countEl.textContent = currentList.length ? '' : 'No match. Try another name.';
 
     const parseRoll = r => {
       const digits = String(r || '').replace(/\D/g, '');
@@ -646,19 +654,18 @@
     el.textContent = `${total}+`;
   }
 
-  peopleEl.addEventListener('click', e => {
+  peopleEl?.addEventListener('click', e => {
     const btn = e.target.closest('button[data-idx]');
     if (!btn) return;
     openAlumniModal(currentList[Number(btn.dataset.idx)]);
   });
 
-  search.addEventListener('input', showAlumni);
-  group.addEventListener('change', showAlumni);
+  search?.addEventListener('input', showAlumni);
+  group?.addEventListener('change', showAlumni);
   showAlumni();
   updateInstitutionStat();
   updateAlumniStat();
 
-  
   // ===== PAGES =====
   const pages = document.querySelectorAll('[data-page]');
   function showPage() {
@@ -673,16 +680,17 @@
   // Mobile menu
   const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
   function setMenu(open) {
+    if (!btn || !menu) return;
     menu.classList.toggle('hidden', !open);
     btn.setAttribute('aria-expanded', open);
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     btn.textContent = open ? '✕' : '☰';
   }
-  btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
-  menu.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+  btn?.addEventListener('click', () => setMenu(menu?.classList.contains('hidden')));
+  menu?.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
-
