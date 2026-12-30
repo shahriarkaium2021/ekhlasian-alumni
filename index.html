@@ -61,9 +61,19 @@
 
 <main>
 <!-- ========== HERO ========== -->
-<section id="home" data-page="home" class="relative bg-[#EFF6FF] text-ink bg-cover bg-center overflow-hidden"
-  style="background-image:linear-gradient(95deg,rgba(248,251,255,.92) 0%,rgba(248,251,255,.68) 44%,rgba(248,251,255,.10) 100%),url('./memories/home.jpeg');">
-  <div class="wrap py-24 md:py-36 grid md:grid-cols-[1fr_auto] items-center gap-10">
+<section id="home" data-page="home" class="relative bg-[#EFF6FF] text-ink overflow-hidden">
+  <!-- Rotating background slides -->
+  <div class="hero-slide" aria-hidden="true"
+    style="position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;background-image:url('memories/home.jpeg');opacity:1;transition:opacity 1s ease-in-out;pointer-events:none;z-index:0;"></div>
+  <div class="hero-slide" aria-hidden="true"
+    style="position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;background-image:url('memories/home2.jpeg');opacity:0;transition:opacity 1s ease-in-out;pointer-events:none;z-index:0;"></div>
+
+  <!-- Gradient overlay so text stays readable -->
+  <div aria-hidden="true"
+    style="position:absolute;inset:0;background:linear-gradient(95deg,rgba(248,251,255,.92) 0%,rgba(248,251,255,.68) 44%,rgba(248,251,255,.10) 100%);pointer-events:none;z-index:1;"></div>
+
+  <!-- Foreground content -->
+  <div class="wrap py-24 md:py-36 grid md:grid-cols-[1fr_auto] items-center gap-10" style="position:relative;z-index:2;">
     <div class="max-w-2xl">
       <p lang="bn" class="text-accent text-xl font-semibold mb-4">স্মৃতির টানে, বন্ধুত্বের বন্ধনে</p>
       <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.08]">Reconnecting Old Friends, Reliving Golden Memories</h1>
@@ -75,6 +85,7 @@
     </div>
   </div>
 </section>
+
 
 <!-- ========== QUICK STATS ========== -->
 <section data-page="home" aria-label="Batch highlights" class="bg-blue-100">
@@ -348,6 +359,23 @@
   });
   closeMemoryModal?.addEventListener('click', hideMemoryModal);
   memoryModal?.addEventListener('click', e => { if (e.target === memoryModal) hideMemoryModal(); });
+
+  (() => {
+    const slides = document.querySelectorAll('#home .hero-slide');
+    if (slides.length < 2) return;
+
+    let current = 0;
+    setInterval(() => {
+      const next = (current + 1) % slides.length;
+      slides[next].style.opacity = '1';
+      slides[current].style.opacity = '0';
+      current = next;
+    }, 5500);
+  })();
+
+
+
+  
 
   // ===== ALUMNI DETAILS =====
   // Fields: name, group, roll (Class 10 roll), institution, subject, college, address, blood, phone, update, facebook, email, photo
